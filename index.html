@@ -876,6 +876,46 @@ svg.coord .chit.miss { fill: color-mix(in srgb, var(--pen) 45%, transparent); }
 .chip { border: 2px solid var(--line); background: var(--surface); color: var(--ink); font-size: 15px; padding: 5px 12px; box-shadow: 0 2px 0 color-mix(in srgb, var(--ink) 10%, transparent); }
 .chip:hover { border-color: var(--accent); color: var(--accent); }
 .bignum { color: var(--ink); }
+
+/* =================== phones: everything for one step on one screen =================== */
+@media (max-width: 700px) {
+  /* topic pages start straight away; the breadcrumb leads back to the other topics */
+  body[data-level="topic"] .rail { display: none; }
+  .brand .logo { width: 110px; }
+  .tview { display: none; }
+  body[data-level="topic"] h1 { font-size: 26px; }
+  #bar > .seg:first-child { flex-wrap: nowrap; }
+  #bar > .seg:first-child button { flex: 1 1 0; white-space: nowrap; padding: 8px 4px; font-size: 15px; }
+  /* examples: one row that slides sideways */
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding: 2px 4px 4px; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips > * { flex: none; }
+  .chips { max-width: 100%; min-width: 0; flex: 1 1 100%; }
+  .desk:has(#b-next) > .paper { max-width: 100%; }
+  .chips::before { flex: none; align-self: center; }
+  /* Show me: instruction first, then the drawing, then the rule */
+  .desk:has(#b-next) { display: flex; flex-direction: column; gap: 12px; }
+  .desk:has(#b-next) > .note { display: contents; }
+  .desk:has(#b-next) > .paper { order: 1; }
+  .desk:has(#b-next) .rule { order: 2; background: var(--surface); border-radius: 0 12px 12px 0; padding: 10px 12px; }
+  .desk:has(#b-next) .stepcount { margin-bottom: -8px; scroll-margin-top: 10px; }
+  .desk:has(#b-next) .note h2 { margin: 0; font: 800 19px/1.2 var(--f-display); }
+  .say { margin: 0 0 0 48px; min-height: 3.2em; padding: 10px 14px; font-size: 17px; }
+  .say::before { left: -50px; top: 0; width: 42px; height: 42px; }
+  .say::after { display: block; left: -9px; top: 14px; }
+  /* Try it with the lift: the sum and the answer box first, the lift underneath */
+  .liftrow:has(#za) { flex-direction: column-reverse; align-items: stretch; }
+  .liftrow:has(#za) > #lb { align-self: center; }
+  /* the step buttons stay at the bottom of the screen, within thumb reach */
+  .controls:has(#b-next) { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 8px;
+    background: var(--surface); border-top: 1.5px solid var(--line); box-shadow: 0 -6px 18px color-mix(in srgb, var(--ink) 10%, transparent);
+    padding: 10px max(12px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+  .controls:has(#b-next) .btn { justify-content: center; padding: 12px 14px; font-size: 16px; }
+  .controls #b-next { font-size: 18px; }
+  .controls:has(#b-next) #b-play, .controls:has(#b-next) #b-reset { font-size: 0; gap: 0; width: 48px; padding-inline: 0; }
+  .controls:has(#b-next) .btn svg { width: 18px; height: 18px; }
+  body:has(.controls:not([hidden]) #b-next) .app { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#FFF6E5">
@@ -988,11 +1028,13 @@ const ICON = {
 const controls = () => `<div class="controls">
   <button class="btn" id="b-prev">${ICON.prev}Back</button>
   <button class="btn primary" id="b-next">${ICON.next}Next step</button>
-  <button class="btn" id="b-play">${ICON.play}Play</button>
-  <button class="btn" id="b-reset">${ICON.reset}Start again</button></div>`;
+  <button class="btn" id="b-play" aria-label="Play">${ICON.play}Play</button>
+  <button class="btn" id="b-reset" aria-label="Start again">${ICON.reset}Start again</button></div>`;
 
 function wireSteps(s, draw) {
-  const go = i => { s.i = Math.max(0, Math.min(s.len - 1, i)); draw(); };
+  const go = i => { s.i = Math.max(0, Math.min(s.len - 1, i)); draw();
+    const sc = document.getElementById('sc');
+    if (sc && !timer && matchMedia('(max-width: 700px)').matches && Math.abs(sc.getBoundingClientRect().top - 10) > 30) sc.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   document.getElementById('b-prev').onclick = () => { stopPlay(); go(s.i - 1); };
   document.getElementById('b-next').onclick = () => { stopPlay(); go(s.i + 1); };
   document.getElementById('b-reset').onclick = () => { stopPlay(); go(0); };
@@ -1006,7 +1048,7 @@ function wireSteps(s, draw) {
   s.sync = () => {
     document.getElementById('b-prev').disabled = s.i === 0;
     document.getElementById('b-next').disabled = s.i >= s.len - 1;
-    play.innerHTML = timer ? ICON.pause + 'Pause' : ICON.play + 'Play';
+    play.innerHTML = timer ? ICON.pause + 'Pause' : ICON.play + 'Play'; play.setAttribute('aria-label', timer ? 'Pause' : 'Play');
   };
 }
 
