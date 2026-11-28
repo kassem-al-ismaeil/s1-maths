@@ -205,7 +205,7 @@ button.sec.on, button.sec.on:hover { background: var(--surface); color: var(--in
 
 /* number line */
 .nwrap { overflow-x: auto; padding: 2px 2px 6px; }
-.nline { display: grid; position: relative; padding-right: 24px; }
+.nline { display: grid; position: relative; padding-right: 24px; width: max-content; min-width: 100%; }
 .nline::before { content: ""; position: absolute; left: 0; right: 16px; top: 32px; height: 3px; background: var(--ink); border-radius: 2px; }
 .nline.arrow::after { content: ""; position: absolute; right: 2px; top: 25.5px; border: 8px solid transparent; border-left: 16px solid var(--ink); border-right: 0; }
 .nc { display: grid; grid-template-rows: 24px 18px auto; justify-items: center; align-items: center; position: relative; background: none; border: 0; padding: 0;
@@ -417,6 +417,16 @@ button.nc.tick { min-height: 64px; }
 .ldwrap { display: flex; align-items: flex-start; gap: 6px; justify-content: center; overflow-x: auto; padding: 4px 0; }
 .ldq { font: 700 26px/1.45 var(--f-hand); font-variation-settings: "MONO" 1, "CASL" 1; white-space: nowrap; }
 .ldq b { color: var(--accent); }
+.cc > span.ldq { justify-self: start; display: flex; align-items: center; gap: .3em; padding-left: .45em; font: inherit; white-space: nowrap; }
+.solfig { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 14px 28px; align-items: start; }
+.solfig .fig { justify-self: center; min-width: 0; max-width: 100%; }
+.howto { margin: 0; padding: 12px 16px 12px 34px; background: var(--surface); border-radius: 14px; border: 1.5px solid var(--line); font-size: 15.5px; line-height: 1.5; display: flex; flex-direction: column; gap: 4px; }
+.howto li::marker { color: var(--accent); font-weight: 800; }
+.howto b { color: var(--accent-deep, var(--accent)); }
+@media (max-width: 760px) { .solfig { grid-template-columns: minmax(0, 1fr); } }
+.cc > span.ldqgap { display: none; }
+@media (max-width: 480px) { .cc > span.ldq { grid-row: 1; grid-column: 1 / -1; padding: 0 0 6px; } .cc > span.ldqgap { display: grid; } }
+@media (max-width: 560px) { .step { grid-template-columns: 32px minmax(0, 1fr); gap: 4px 8px; } .step .body { grid-column: 1 / -1; } .howto { font-size: 15px; padding: 10px 12px 10px 30px; } .problem { padding-inline: 14px; } }
 .cc.br span.qt { color: var(--accent); border-bottom: 3px solid var(--ink); }
 .cc.br span.dvs { width: auto; padding: 0 .15em 0 .1em; justify-self: end; }
 .cc.br span.brk { min-width: .4em; width: .4em; border-right: 3px solid var(--ink); border-radius: 0 0 .7em 0; }
@@ -458,8 +468,9 @@ sup { line-height: 0; }
 /* order of operations */
 .oew { display: flex; flex-direction: column; gap: 6px; font: 700 23px/1.5 var(--f-hand); font-variation-settings: "MONO" 1, "CASL" 1; }
 .oew.sm { font-size: 18px; gap: 2px; }
-.oel { display: block; overflow-wrap: anywhere; }
-.oel > .eqs { color: var(--muted); width: 1.4em; display: inline-block; }
+.oel { display: block; padding-left: 1.4em; text-indent: -1.4em; }
+.oel .nw { white-space: nowrap; }
+.oel > .eqs { color: var(--muted); width: 1.4em; display: inline-block; text-indent: 0; }
 .oel.cur { color: var(--ink); }
 .oel.old { color: var(--muted); }
 .oel.last .v { color: var(--accent); }
@@ -477,6 +488,7 @@ sup { line-height: 0; }
 .ansrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; font: 700 24px/1.4 var(--f-hand); font-variation-settings: "MONO" 1, "CASL" 1; }
 .ansrow .num { width: 8ch; }
 @media (max-width: 560px) { .cc { font-size: 21px; } .ldq { font-size: 21px; } .pg { font-size: 22px; } }
+@media (max-width: 480px) { .pg { font-size: 18px; gap: 2px; } .pg .pc { width: 1.35em; } .pg.sm { font-size: 16px; } .pg .ph { font-size: 10px; } .pg .band { font-size: 11px; } .pg .pc.pt { width: .4em; } }
 
 /* ---------- drill-down navigation: home › unit › section › topic ---------- */
 .rnav { display: flex; flex-direction: column; gap: 4px; }
@@ -588,17 +600,32 @@ sup { line-height: 0; }
 .magic { display: grid; grid-template-columns: repeat(3, 46px); grid-auto-rows: 46px; gap: 3px; }
 .magic span { display: grid; place-items: center; background: var(--surface); border: 2px solid var(--ink); border-radius: 4px; font: 700 18px/1 var(--f-hand); font-variation-settings: "MONO" 1, "CASL" 1; color: var(--accent); }
 .magic span.g { color: var(--ink); background: var(--accent-soft); }
+.magic.m4 { grid-template-columns: repeat(4, 50px); grid-auto-rows: 46px; }
+@media (max-width: 560px) { .magic.m4 { grid-template-columns: repeat(4, 44px); grid-auto-rows: 42px; } .magic.m4 span { font-size: 16px; } }
 .magic span.now { outline: 3px solid var(--p3); outline-offset: 1px; }
 .mcap { font-size: 13px; color: var(--muted); margin-top: 4px; }
 .chain { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px; font: 700 19px/1 var(--f-hand); font-variation-settings: "MONO" 1, "CASL" 1; }
 .chain .v { padding: 7px 10px; border-radius: 8px; background: var(--surface); border: 1.5px solid var(--line); }
 .chain .v.g { background: var(--accent-soft); }
+.chain .cpair { display: inline-flex; align-items: flex-end; gap: 4px; white-space: nowrap; }
+.bship { display: inline-grid; grid-template-columns: 24px repeat(10, 26px); grid-auto-rows: 26px; }
+.bship .bc { border: 1px solid var(--ink); margin: 0 -1px -1px 0; background: var(--surface); }
+.bship .bc.on { background: var(--ink); } .bship .bc.on.r { background: var(--pen); }
+.bship .bl { display: grid; place-items: center; font: 700 13px/1 var(--f-body); color: var(--muted); }
+@media (max-width: 560px) { .bship { grid-template-columns: 20px repeat(10, 24px); grid-auto-rows: 24px; } }
+.pyrpair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; }
+.pyrcol { display: flex; flex-direction: column; gap: 8px; align-items: stretch; } .pyrcol > b { font: 800 15px/1 var(--f-display); }
+.chains { display: flex; flex-direction: column; gap: 10px; }
+.chainbox { background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 8px 12px; display: flex; flex-direction: column; gap: 6px; }
+.chainbox > b { font: 700 13px/1 var(--f-body); color: var(--muted); }
+.chainbox .chain { flex-wrap: wrap; row-gap: 8px; padding-bottom: 4px; }
 .chain .op { font: 700 12px/1.2 var(--f-body); color: var(--p3); text-align: center; min-width: 3.2em; padding-bottom: 9px; }
 .chain .op::after { content: "→"; display: block; font-size: 15px; color: var(--muted); }
 .figure { background: var(--surface); border-radius: 12px; border: 1px solid var(--line); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
 .figure svg { width: 100%; height: auto; display: block; margin: 0 auto; }
 .figure .cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: center; font-size: 14px; color: var(--muted); }
 .figwrap { overflow-x: auto; }
+@media (max-width: 560px) { .figwrap svg { min-width: 620px; } }
 .kitchen { max-width: 420px; }
 svg text { fill: var(--ink); font-family: var(--f-body); }
 svg .muted { fill: var(--muted); }
@@ -619,7 +646,8 @@ svg .strip.a { fill: color-mix(in srgb, var(--accent) 28%, var(--paper)); } svg 
 .ordergrid span { width: 1.45em; height: 1.45em; display: grid; place-items: center; border-radius: 6px; }
 .ordergrid span.k { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
 .ordergrid span.rank { width: auto; padding: 0 8px; font: 700 13px/1 var(--f-body); color: var(--muted); justify-content: start; }
-@media (max-width: 560px) { .calc { font-size: 17px; } .magic { grid-template-columns: repeat(3, 40px); grid-auto-rows: 40px; } }
+@media (max-width: 560px) { .step .body { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .calc { font-size: 15px; } .item .ia { font-size: 16px; overflow-wrap: normal; } .magic { grid-template-columns: repeat(3, 40px); grid-auto-rows: 40px; } }
 
 .foot { color: var(--muted); font-size: 13px; }
 
@@ -789,7 +817,7 @@ body[data-unit="3"] { --accent: #0C8599; --accent-soft: #D3F4F7; --accent-deep: 
 .zlegend .neg { color: var(--neg); } .zlegend .pos { color: var(--pos); } .zlegend .zero { color: var(--muted); }
 
 /* thermometer */
-.thermo { max-width: 260px; }
+.thermo { max-width: 290px; }
 .thermo .tglass { fill: var(--surface); stroke: var(--ink); stroke-width: 2.5; }
 .thermo .tmerc, .thermo .tbulb { fill: var(--neg); transition: y .8s, height .8s; }
 .thermo .tbulb { stroke: var(--ink); stroke-width: 2.5; }
@@ -2066,8 +2094,8 @@ function pyrHTML(rows, given, opt = {}) { // rows top→bottom; given: Set of "r
   return `<div class="pyr">${rows.map((row, r) => `<div class="prow">${row.map((v, c) => { const k = r + ',' + c, isG = given.has(k), sh = isG || !opt.show || opt.show.has(k);
     return `<div class="brick ${isG ? 'given' : 'calc'} ${opt.lit && opt.lit.includes(k) ? 'lit' : ''}" style="${opt.now === k ? 'outline:3px solid var(--good);outline-offset:2px' : ''}">${sh ? v : ''}</div>`; }).join('')}</div>`).join('')}</div>`;
 }
-const magicHTML = (g, given, cap, now) => `<div><div class="magic">${g.flat().map((v, i) => `<span class="${given[i] ? 'g' : ''} ${now === i ? 'now' : ''}">${v}</span>`).join('')}</div>${cap ? `<div class="mcap">${cap}</div>` : ''}</div>`;
-const chainHTML = (vals, ops, givenIdx = []) => `<div class="chain">${vals.map((v, i) => `${i ? `<span class="op">${ops[(i - 1) % ops.length]}</span>` : ''}<span class="v ${givenIdx.includes(i) ? 'g' : ''}">${v}</span>`).join('')}</div>`;
+const magicHTML = (g, given, cap, now, n = 3) => `<div><div class="magic ${n === 4 ? 'm4' : ''}">${g.flat().map((v, i) => `<span class="${given[i] ? 'g' : ''} ${now === i ? 'now' : ''}">${v}</span>`).join('')}</div>${cap ? `<div class="mcap">${cap}</div>` : ''}</div>`;
+const chainHTML = (vals, ops, givenIdx = []) => `<div class="chain">${vals.map((v, i) => `<span class="cpair">${i ? `<span class="op">${ops[(i - 1) % ops.length]}</span>` : ''}<span class="v ${givenIdx.includes(i) ? 'g' : ''}">${v}</span></span>`).join('')}</div>`;
 function groupsHTML(n, k) { const q = Math.floor(n / k), r = n % k, grp = `<div class="grp" style="animation:none">${'<span class="stud"></span>'.repeat(k)}</div>`;
   return `<div class="groups" style="min-height:0">${grp.repeat(q)}${r ? `<div class="leftover" style="animation:none">${'<span class="stud"></span>'.repeat(r)}<span>${r} left over</span></div>` : ''}</div>`; }
 function sieveHTML() {
@@ -2091,7 +2119,7 @@ function fills(mask, test) {
     if (s[0] === '0') continue; if (test(Number(s))) out.push(s); }
   return out;
 }
-const gap = m => m.replace(/_/g, '<u>&nbsp;&nbsp;</u>');
+const gap = m => m.replace(/_/g, '<u>&nbsp;&nbsp;</u>&thinsp;');
 
 // --- word-problem drawings ---
 function kitchenSVG() {
@@ -2106,12 +2134,12 @@ function kitchenSVG() {
 function timelineSVG() {
   const x0 = 150, x1 = 920, X = d => x0 + (x1 - x0) * d / 90, people = [['Mrs Berg', 15, '--p5'], ['Mr Müller', 18, '--p2'], ['Mr Martens', 30, '--p3']]; let g = '';
   for (let d = 0; d <= 90; d += 5) g += `<line class="tick" x1="${X(d)}" y1="196" x2="${X(d)}" y2="${d % 10 ? 202 : 206}"/>` + (d % 10 === 0 ? `<text x="${X(d)}" y="224" text-anchor="middle" font-size="13" class="muted">${d}</text>` : '');
-  g += `<line class="near" x1="${X(30)}" y1="26" x2="${X(30)}" y2="196"/><line class="near" x1="${X(60)}" y1="26" x2="${X(60)}" y2="196"/><line class="meet" x1="${X(90)}" y1="18" x2="${X(90)}" y2="196"/>`;
+  g += `<line class="near" x1="${X(30)}" y1="30" x2="${X(30)}" y2="196"/><line class="near" x1="${X(60)}" y1="30" x2="${X(60)}" y2="196"/><line class="meet" x1="${X(90)}" y1="30" x2="${X(90)}" y2="196"/>`;
   g += `<text x="${X(90)}" y="14" text-anchor="end" font-size="14" font-weight="800" style="fill:var(--good)">all three meet: day 90 </text>`;
   people.forEach(([name, step, col], k) => { const y = 60 + k * 50;
     g += `<text x="0" y="${y + 5}" font-size="15" font-weight="700">${name}</text><text x="0" y="${y + 22}" font-size="12" class="muted">every ${step} days</text><line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" style="stroke:var(--line);stroke-width:1.5"/>`;
     for (let d = step; d <= 90; d += step) g += `<circle cx="${X(d)}" cy="${y}" r="${d === 90 ? 11 : 8}" style="fill:var(${col})"/><text x="${X(d)}" y="${y - 15}" text-anchor="middle" font-size="12" class="muted">${d}</text>`; });
-  return `<svg viewBox="0 0 960 250" role="img" aria-label="Timeline of train days; all three meet on day 90">${g}<line class="axis" x1="${x0}" y1="196" x2="${x1 + 14}" y2="196"/><text x="${x1 + 18}" y="200" font-size="13" class="muted">days</text></svg>`;
+  return `<svg viewBox="0 0 990 250" role="img" aria-label="Timeline of train days; all three meet on day 90">${g}<line class="axis" x1="${x0}" y1="196" x2="${x1 + 14}" y2="196"/><text x="${x1 + 18}" y="200" font-size="13" class="muted">days</text></svg>`;
 }
 function fabricSVG() {
   const k = 2.9, x0 = 40; let g = '';
@@ -2155,7 +2183,7 @@ function renderSolutions(id) {
 const factorLines = nums => nums.map(n => `${n} = ${times(factorList(n))}`).join('<br>');
 function gcdItem(label, nums) {
   const g = gcdN(nums), sh = sharedAll(nums);
-  return { q: `${label} ${andList(nums)}`, a: `GCD = ${g}`, w: `${factorLines(nums)}<br>${sh.length ? `shared: ${times(sh)} = ${g}` : `no prime in common, so GCD = 1 (coprime)`}` };
+  return { q: `${label} ${andList(nums)}`, a: `GCD = ${g}`, w: `${factorLines(nums)}<br>${sh.length === 1 ? `only ${g} is shared, so GCD = ${g}` : sh.length ? `shared: ${times(sh)} = ${g}` : `no prime in common, so GCD = 1 (coprime)`}` };
 }
 function lcmItem(label, nums) {
   const L = lcmN(nums), ll = lcmList(nums);
@@ -2163,9 +2191,12 @@ function lcmItem(label, nums) {
 }
 function fillItem(label, mask, d, test = n => n % d === 0) {
   const all = fills(mask, test);
-  return { q: `${label} ${gap(mask)} by ${d}`, a: all[0], w: all.length > 1 ? `all possibilities: ${all.join(', ')}` : 'this is the only possibility' };
+  const known = mask.replace(/_/g, '').split('').map(Number), S = known.reduce((s, x) => s + x, 0);
+  const why = d === 3 || d === 9 ? `the known digits add up to ${known.join(' + ')} = ${S}; the digit sum must be a multiple of ${d}`
+    : d === 4 || d === 25 || d === 50 ? `the last two digits must make a multiple of ${d}` : d === 5 ? 'the last digit must be 0 or 5' : d === 2 ? 'the last digit must be even' : d === 10 ? 'the last digit must be 0' : '';
+  return { q: `${label} ${gap(mask)} by ${d}`, a: all[0], w: (why ? why + '<br>' : '') + (all.length > 1 ? `all possibilities: ${all.join(', ')}` : 'this is the only possibility') };
 }
-const condLine = c => nline(0, 15, { min: 22, arrow: !c.hi, state: v => (okLo(c, v) && okHi(c, v) ? 'in' : '') + boundState(c, v) });
+const condLine = c => nline(0, 15, { min: 16, arrow: !c.hi, state: v => (okLo(c, v) && okHi(c, v) ? 'in' : '') + boundState(c, v) });
 const ruleWhy = (n, d) => ruleCheck(n, RULES.find(R => R.d === d));
 const yes = b => b ? 'yes' : 'no';
 const coprimeItem = (label, a, b, why) => { const c = divisors(Math.min(a, b)).filter(x => a % x === 0 && b % x === 0);
@@ -2196,26 +2227,26 @@ SOL.natural = [
 // ================= B · Operations =================
 SOL.names = [
   { ref: 'Task 2', title: 'Sarah’s shopping',
-    q: 'Write the matching calculation for each situation, then write the matching word for each part.',
+    q: 'Sarah buys 3 kg of apples at €0.90 per kg, 3 kg of oranges at €1.20 per kg and 2 loaves of bread at €2.60 each. She pays with a €20 note. Then 3 scoops of ice cream cost €4.50 in total. Write each calculation and name its parts.',
     think: 'Find the operation first (×, +, −, ÷). Each operation has its own names for its parts.',
     steps: [
-      { h: 'a) What do the items cost?', html: `<div class="calc">apples: 3 × 0.90 = <span class="hl">2.70</span><br>oranges: 3 × 1.20 = <span class="hl">3.60</span><br>bread: 2 × 2.60 = <span class="hl">5.20</span></div>${eqHTML(['3', '0.90', '2.70'], ['×', '×'], ['factor', 'factor', 'product'])}` },
-      { h: 'b) How much in total?', html: `<div class="calc">2.70 + 3.60 + 5.20 = <span class="hl">11.50</span></div>${eqHTML(['2.70', '3.60', '5.20', '11.50'], ['+', '+', '+'], ['addend', 'addend', 'addend', 'sum'])}` },
-      { h: 'c) The change from €20', html: `<div class="calc">20 − 11.50 = <span class="hl">8.50</span></div>${eqHTML(['20', '11.50', '8.50'], ['−', '−'], ['minuend', 'subtrahend', 'difference'])}` },
-      { h: 'd) One scoop of ice cream', html: `<div class="calc">4.50 ÷ 3 = <span class="hl">1.50</span></div>${eqHTML(['4.50', '3', '1.50'], ['÷', '÷'], ['dividend', 'divisor', 'quotient'])}` }],
+      { h: 'a) What do the items cost?', html: `<div class="calc">apples: 3 × €0.90 = <span class="hl">€2.70</span><br>oranges: 3 × €1.20 = <span class="hl">€3.60</span><br>bread: 2 × €2.60 = <span class="hl">€5.20</span></div>${eqHTML(['3', '0.90', '2.70'], ['×', '×'], ['factor', 'factor', 'product'])}` },
+      { h: 'b) How much in total?', html: `<div class="calc">€2.70 + €3.60 + €5.20 = <span class="hl">€11.50</span></div>${eqHTML(['2.70', '3.60', '5.20', '11.50'], ['+', '+', '+'], ['addend', 'addend', 'addend', 'sum'])}` },
+      { h: 'c) The change from €20', html: `<div class="calc">€20 − €11.50 = <span class="hl">€8.50</span></div>${eqHTML(['20', '11.50', '8.50'], ['−', '−'], ['minuend', 'subtrahend', 'difference'])}` },
+      { h: 'd) One scoop of ice cream', html: `<div class="calc">€4.50 ÷ 3 = <span class="hl">€1.50</span></div>${eqHTML(['4.50', '3', '1.50'], ['÷', '÷'], ['dividend', 'divisor', 'quotient'])}` }],
     answer: 'The items cost €2.70, €3.60 and €5.20. The total is €11.50, the change is €8.50, and one scoop costs €1.50.' },
   { ref: 'Exercise 1', title: 'Write as a calculation and then work it out',
     think: 'Translate the words: <b>sum</b> → +, <b>difference</b> → −, <b>double</b> → 2 ×, <b>product</b> → ×, <b>quotient</b> → ÷, <b>increased by</b> → +. When it says “the sum of …” inside another instruction, put that sum in brackets and work it out first.',
     steps: [{ h: 'Worked example: g) three times the sum of 12 and 6', html: `<div class="calc">“the sum of 12 and 6” → (12 + 6)<br>“three times …” → 3 × (12 + 6)<br>brackets first: 3 × 18 = <span class="hl">54</span></div>` }],
     items: [['a) the sum of 18 and 25', '18 + 25 = 43'], ['b) the difference of 89 and 13', '89 − 13 = 76'], ['c) double 37', '2 × 37 = 74'],
-      ['d) the quotient of 128 and 4', '128 ÷ 4 = 32'], ['e) the product of 23 and 18', '23 × 18 = 414'], ['f) double 13, increased by 9', '2 × 13 + 9 = 35'],
+      ['d) the quotient of 128 divided by 4', '128 ÷ 4 = 32'], ['e) the product of 23 and 18', '23 × 18 = 414'], ['f) double 13, increased by 9', '2 × 13 + 9 = 35'],
       ['g) three times the sum of 12 and 6', '3 × (12 + 6) = 54'], ['h) the sum of three times 17 and 3', '3 × 17 + 3 = 54'],
       ['i) the sum of double 70 and three times 9', '2 × 70 + 3 × 9 = 167']].map(([q, a]) => ({ q, a })) },
   { ref: 'Exercise 2', title: 'What is the number 18 called?',
     think: 'First find the operation, then look at the <b>position</b> of 18: before the sign, after the sign, or the result after =.',
     steps: [{ h: 'Worked example: 90 ÷ 18 = 5', html: `${eqHTML(['90', '18', '5'], ['÷', '÷'], ['dividend', 'divisor', 'quotient'], { hl: 1 })}<p>It is a division, and 18 is the number we divide by, so 18 is the <b>divisor</b>.</p>` }],
-    items: [['25 − 7 = 18', 'difference'], ['18 × 3 = 54', 'factor'], ['18 + 12 = 30', 'addend'], ['11 + 7 = 18', 'sum'], ['3 × 6 = 18', 'product'],
-      ['12 × 18 = 216', 'factor'], ['18 ÷ 6 = 3', 'dividend'], ['90 ÷ 18 = 5', 'divisor'], ['36 ÷ 2 = 18', 'quotient']].map(([q, a]) => ({ q, a: `18 is the ${a}` })) },
+    items: [['25 − 7 = 18', 'the difference'], ['18 × 3 = 54', 'a factor'], ['12 × 18 = 216', 'a factor'], ['18 + 12 = 30', 'an addend'], ['18 ÷ 6 = 3', 'the dividend'],
+      ['11 + 7 = 18', 'the sum'], ['90 ÷ 18 = 5', 'the divisor'], ['3 × 6 = 18', 'the product'], ['36 ÷ 2 = 18', 'the quotient']].map(([q, a]) => ({ q, a: `18 is ${a}` })) },
 ];
 
 // ================= B · Pyramids and number patterns =================
@@ -2231,7 +2262,7 @@ SOL.names = [
   SOL.pyramid = [
     { ref: 'Task 4 · Ex 1', title: 'Complete the number sequences',
       think: 'Look at how you get from one number to the next. Is it always <b>+ the same number</b>, <b>× the same number</b>, or <b>× and then +</b>? Check your rule on every pair before you continue.',
-      steps: [{ h: 'Worked example: e) 2, 5, 11, 23, 47', html: `${chainHTML([2, 5, 11, 23, 47, 95, 191, 383], ['× 2 + 1'], [1, 2, 3, 4])}<p>5 = 2 × 2 + 1, 11 = 5 × 2 + 1, 23 = 11 × 2 + 1. The rule is <b>× 2, then + 1</b>. It also tells us the first number: 2 × 2 + 1 = 5, so it starts with 2.</p>` }],
+      steps: [{ h: 'Worked example: e) 2, 5, 11, 23, 47', html: `${chainHTML([2, 5, 11, 23, 47, 95, 191, 383], ['× 2 + 1'], [1, 2, 3, 4])}<p>5 = 2 × 2 + 1, 11 = 5 × 2 + 1, 23 = 11 × 2 + 1. The rule is <b>× 2, then + 1</b>. To find the first number, undo the rule from 5: 5 − 1 = 4, then 4 ÷ 2 = 2. Check: 2 × 2 + 1 = 5 ✓</p>` }],
       items: [['a) + 7', '15, 22, 29, 36, 43, 50, 57, 64'], ['b) + 4', '0, 4, 8, 12, 16, 20, 24, 28'], ['c) × 2', '2, 4, 8, 16, 32, 64, 128, 256'],
         ['d) × 3', '2, 6, 18, 54, 162, 486, 1458, 4374'], ['e) × 2 + 1', '2, 5, 11, 23, 47, 95, 191, 383'], ['f) × 3 + 1', '1, 4, 13, 40, 121, 364, 1093, 3280']].map(([w, a]) => ({ q: w.split(' ')[0], a, w: `rule: ${w.slice(3)}` })) },
     { ref: 'Task 4 · Ex 2', title: 'Magic squares',
@@ -2246,10 +2277,10 @@ SOL.names = [
       steps: [
         { h: 'Worked example (addition): the second row', html: `<div class="vis">${pyrHTML(a1, g1, { show: S('1,1'), lit: ['0,0', '1,0'], now: '1,1' })}<div class="calc">37 + ? = 70<br>? = 70 − 37 = <span class="hl">33</span></div></div>` },
         { h: 'The third row', html: `<div class="vis">${pyrHTML(a1, g1, { show: S('1,1', '2,0', '2,2') })}<div class="calc">? + 16 = 37 → 37 − 16 = <span class="hl">21</span><br>16 + ? = 33 → 33 − 16 = <span class="hl">17</span></div></div>` },
-        { h: 'The bottom row', html: `<div class="vis">${pyrHTML(a1, g1)}<div class="calc">? + 12 = 21 → <span class="hl">9</span><br>12 + ? = 16 → <span class="hl">4</span><br>4 + ? = 17 → <span class="hl">13</span></div></div>` },
-        { h: 'The other three pyramids', html: `<div class="vis">${pyrHTML(a2, g2)}<p style="max-width:44ch"><b>Addition, top 84.</b> This one has more than one solution. Choose the second brick, for example 20, then work up: 8 + 20 = 28, 20 + 2 = 22, and the last brick must make the top 84, so it is 10.</p></div>
-          <div class="vis">${pyrHTML(b1, gb1)}<p style="max-width:44ch"><b>Subtraction.</b> Left minus right: 78 − 28 = 50, 28 − 12 = 16, 12 − 3 = 9, then 50 − 16 = 34, 16 − 9 = 7, and 34 − 7 = 27.</p></div>
-          <div class="vis">${pyrHTML(b2, gb2)}<p style="max-width:44ch"><b>Subtraction, top 5.</b> ? − 18 = 5 → 23. Then 50 − ? = 23 → 27, check 27 − 9 = 18 ✓. Bottom: ? − 60 = 50 → 110, 60 − ? = 27 → 33, 33 − ? = 9 → 24.</p></div>` }] },
+        { h: 'The bottom row', html: `<div class="vis">${pyrHTML(a1, g1)}<div class="calc">? + 12 = 21 → 21 − 12 = <span class="hl">9</span><br>12 + ? = 16 → 16 − 12 = <span class="hl">4</span><br>4 + ? = 17 → 17 − 4 = <span class="hl">13</span></div></div>` },
+        { h: 'The other three pyramids', html: `<div class="vis">${pyrHTML(a2, g2)}<div class="calc" style="max-width:46ch"><b>Addition, top 84.</b> There is more than one solution. Choose the second brick, for example 20.<br>8 + 20 = 28 · 20 + 2 = 22<br>28 + 22 = 50<br>next to 50: 84 − 50 = <span class="hl">34</span><br>under 34: 34 − 22 = <span class="hl">12</span><br>last brick: 12 − 2 = <span class="hl">10</span></div></div>
+          <div class="vis">${pyrHTML(b1, gb1)}<div class="calc" style="max-width:46ch"><b>Subtraction.</b> Left minus right.<br>78 − 28 = 50 · 28 − 12 = 16 · 12 − 3 = 9<br>50 − 16 = 34 · 16 − 9 = 7<br>34 − 7 = <span class="hl">27</span></div></div>
+          <div class="vis">${pyrHTML(b2, gb2)}<div class="calc" style="max-width:46ch"><b>Subtraction, top 5.</b> Left minus right.<br>? − 18 = 5 → ? = 5 + 18 = <span class="hl">23</span><br>50 − ? = 23 → ? = 50 − 23 = <span class="hl">27</span><br>check: 27 − 9 = 18 ✓<br>? − 60 = 50 → ? = 50 + 60 = <span class="hl">110</span><br>60 − ? = 27 → ? = 60 − 27 = <span class="hl">33</span><br>33 − ? = 9 → ? = 33 − 9 = <span class="hl">24</span></div></div>` }] },
   ];
 })();
 
@@ -2276,8 +2307,8 @@ SOL.sets = [
   { ref: 'Task 3 · Ex 4', title: 'Two conditions at once',
     think: 'The number must satisfy <b>both</b> conditions. Shade each condition on the number line; the answer is where they overlap.',
     steps: [
-      { h: '5 < a: greater than 5', html: nline(0, 15, { min: 22, state: v => (v > 5 ? 'cand' : '') + (v === 5 ? ' open' : '') }) },
-      { h: 'a ≤ 9: less than or equal to 9', html: nline(0, 15, { min: 22, arrow: false, state: v => (v <= 9 ? 'cand' : '') + (v === 9 ? ' closed' : '') }) },
+      { h: '5 < a: greater than 5', html: nline(0, 15, { min: 16, state: v => (v > 5 ? 'cand' : '') + (v === 5 ? ' open' : '') }) },
+      { h: 'a ≤ 9: less than or equal to 9', html: nline(0, 15, { min: 16, arrow: false, state: v => (v <= 9 ? 'cand' : '') + (v === 9 ? ' closed' : '') }) },
       { h: 'Both together', html: `${condLine(CONDS[4])}<div class="calc">a = { 6 ; 7 ; 8 ; 9 }</div>` }],
     items: [CONDS[5], { t: '5 ≤ c < 10', x: 'c', lo: { v: 5, inc: true }, hi: { v: 10, inc: false } }, CONDS[6], CONDS[7]].map(c => ({ q: c.t, a: setText(c) + (setText(c).endsWith('{ }') ? ' (empty set)' : ''),
       w: setText(c).endsWith('{ }') ? 'No number is greater than 9 and less than 9 at the same time.' : condLine(c) })), wide: true },
@@ -2290,7 +2321,7 @@ SOL.divisors = [
     think: 'A group size works if 24 can be divided by it <b>with nothing left over</b>.',
     steps: [{ h: 'Groups of 3', html: `${groupsHTML(24, 3)}<p>24 ÷ 3 = 8: <b>8 groups</b> of 3, nobody left over.</p>` },
       { h: 'Groups of 5', html: `${groupsHTML(24, 5)}<p>24 ÷ 5 = 4 remainder 4: four students are left over, so groups of 5 do not work. With 7: 24 ÷ 7 = 3 remainder 3.</p>` }],
-    items: [{ q: 'students per group → number of groups', a: '1→24 · 2→12 · 3→8 · 4→6 · 6→4 · 8→3 · 12→2 · 24→1' },
+    items: [{ q: 'students per group → number of groups', a: '1 per group → 24 groups<br>2 per group → 12 groups<br>3 per group → 8 groups<br>4 per group → 6 groups<br>6 per group → 4 groups<br>8 per group → 3 groups<br>12 per group → 2 groups<br>24 per group → 1 group' },
       { q: 'groups of 3 students', a: '8 groups' }, { q: 'why not 5 or 7 students?', a: '24 cannot be divided by 5 or by 7 without a remainder.' }], wide: true },
   { ref: 'Page 6 · box', title: 'Divisors and multiples',
     items: [{ q: 'All the divisors of 24', a: 'D' + sub(24) + ' = ' + setOf(divisors(24)) }, { q: 'Some multiples of 3', a: 'M' + sub(3) + ' = { 0 ; 3 ; 6 ; 9 ; 12 ; 15 ; … }', w: 'sets of multiples are infinite' },
@@ -2302,7 +2333,7 @@ SOL.divisors = [
       ['1 is a … of 2', 'divisor', '2 ÷ 1 = 2'], ['6 is a … of 30', 'divisor', '30 ÷ 6 = 5'], ['0 is a … of 2', 'multiple', '0 = 2 × 0']].map(([q, a, w]) => ({ q, a, w })) },
   { ref: 'Task 5 · Ex 2', title: 'Write the sets: 6 multiples and all the divisors',
     think: 'Multiples: count up in steps, starting at 0. Divisors: find them in <b>pairs</b> that multiply to the number, and stop when the pairs meet.',
-    steps: [{ h: 'Worked example: D₄₅', html: `<div class="calc">1 × 45 = 45<br>3 × 15 = 45<br>5 × 9 = 45<br>(2, 4, 6 and 7 do not fit; the next one would be 9, which we already have)</div><div class="calc">D${sub(45)} = <span class="hl">${setOf(divisors(45))}</span></div>` }],
+    steps: [{ h: 'Worked example: D₄₅', html: `<div class="calc">1 × 45 = 45<br>3 × 15 = 45<br>5 × 9 = 45<br>(2, 4, 6, 7 and 8 do not divide 45. The next number, 9, is already in the list, so we stop.)</div><div class="calc">D${sub(45)} = <span class="hl">${setOf(divisors(45))}</span></div>` }],
     items: [[4, 'M'], [6, 'D'], [12, 'M'], [24, 'D'], [10, 'M'], [45, 'D']].map(([n, t]) => ({ q: `${t}${sub(n)}`, a: t === 'M' ? `{ ${[0, 1, 2, 3, 4, 5].map(k => k * n).join(' ; ')} ; … }` : setOf(divisors(n)) })) },
   { ref: 'Task 5 · Ex 3', title: 'Fill in ∈ or ∉',
     think: '<b>x ∈ D<sub>n</sub></b> means x divides n exactly. <b>x ∈ M<sub>n</sub></b> means x is in the times table of n (and 0 is in every M).',
@@ -2324,7 +2355,9 @@ SOL.rules = [
     items: [{ q: 'divisible by 10 if its last digit is …', a: '0' }, { q: 'divisible by 2 if its last digit is …', a: '0, 2, 4, 6 or 8' }, { q: 'divisible by 5 if its last digit is …', a: '0 or 5' },
       { q: 'by 4 / 25 / 50: last two digits divisible by …', a: '4 / 25 / 50' }, { q: 'by 3 / 9: digit sum divisible by …', a: '3 / 9' },
       ...[[23456, [10, 2, 5, 4, 25, 50]], [6750, [10, 2, 5, 4, 25, 50, 3, 9]], [345675, [3, 9]]].map(([n, ds]) => ({ q: `Is ${n} divisible by ${ds.join(', ')}?`, a: ds.map(d => `${d}: ${yes(n % d === 0)}`).join(' · '),
-        w: ds.includes(3) ? ruleWhy(n, 3).why : ruleWhy(n, 2).why }))], wide: true },
+        w: { 23456: 'Last digit 6 → by 2, not by 5 or 10. Last two digits 56 = 4 × 14 → by 4, not by 25 or 50.',
+          6750: 'Last digit 0 → by 2, 5 and 10. Last two digits 50 → by 25 and 50, not by 4. Digit sum 6 + 7 + 5 + 0 = 18 → by 3 and by 9.',
+          345675: 'Digit sum 3 + 4 + 5 + 6 + 7 + 5 = 30. 30 is divisible by 3 but not by 9.' }[n] }))], wide: true },
   { ref: 'Task 6 · Ex 1', title: 'Fill in the missing digit',
     think: 'Use the rule for that number. For 3 and 9, add up the digits you know and find what is missing to reach a multiple of 3 or 9.',
     steps: [{ h: 'Worked example: 134_6 by 3', html: `<div class="calc">1 + 3 + 4 + 6 = 14<br>next multiples of 3: 15, 18, 21 → missing digit 1, 4 or 7<br>for example <span class="hl">13416</span> (digit sum 15)</div>` }],
@@ -2342,7 +2375,7 @@ SOL.rules = [
       ['e) divisible by 8 → divisible by 2', 'true', 'because 8 = 2 × 4'], ['f) divisible by 3 → divisible by 9', 'false', '12 is divisible by 3 but not by 9']].map(([q, a, w]) => ({ q, a, w })) },
   { ref: 'Task 6 · Ex 4', title: 'Tick if the numbers are divisible',
     steps: [{ h: 'Worked example: 34290', html: `${digitsHTML(34290, 'sum')}<p>Ends in 0 → divisible by 2, 5 and 10. Last two digits 90 → not by 4, 25 or 50. Digit sum 3 + 4 + 2 + 9 + 0 = 18 → divisible by 3 and 9.</p>` },
-      { h: 'The whole table', html: `<div class="tblwrap"><table class="tbl"><thead><tr><th>by</th>${[7728, 67640, 34290, 45725, 15348, 48600].map(n => `<th>${n}</th>`).join('')}</tr></thead><tbody>
+      { h: 'The whole table', html: `<div class="tblwrap"><table class="tbl"><thead><tr><th>÷</th>${[7728, 67640, 34290, 45725, 15348, 48600].map(n => `<th>${n}</th>`).join('')}</tr></thead><tbody>
         ${TABLE_ORDER.map(d => `<tr><td class="mono">${d}</td>${[7728, 67640, 34290, 45725, 15348, 48600].map(n => `<td style="color:var(--good);font-weight:800">${n % d === 0 ? '✓' : ''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` }] },
   { ref: 'Task 6 · Ex 5', title: 'Smallest and largest five-digit numbers',
     think: 'The smallest five-digit number is 10000 and the largest is 99999. Start there and move to the nearest number that follows the rule.',
@@ -2352,8 +2385,8 @@ SOL.rules = [
 ];
 SOL.primes = [
   { ref: 'Page 8 · box', title: 'Prime numbers and coprime numbers',
-    items: [{ q: 'D₁₃ and D₂₉', a: `D${sub(13)} = { 1 ; 13 } · D${sub(29)} = { 1 ; 29 }`, w: 'only 1 and the number itself: both are prime' },
-      { q: 'D₁₂ and D₂₅', a: `D${sub(12)} = ${setOf(divisors(12))} · D${sub(25)} = ${setOf(divisors(25))}` },
+    items: [{ q: 'D₁₃ and D₂₉', a: `D${sub(13)} = { 1 ; 13 }<br>D${sub(29)} = { 1 ; 29 }`, w: 'only 1 and the number itself: both are prime' },
+      { q: 'D₁₂ and D₂₅', a: `D${sub(12)} = ${setOf(divisors(12))}<br>D${sub(25)} = ${setOf(divisors(25))}` },
       { q: 'common divisors of 12 and 25', a: `D${sub(12)} ∩ D${sub(25)} = { 1 }`, w: 'only one common divisor, so 12 and 25 are coprime' }], wide: true },
   { ref: 'Task 7 · Ex 1', title: 'Find the common divisors',
     think: 'Write both sets of divisors and keep only the numbers that appear in <b>both</b>. The sign ∩ means “in both sets”.',
@@ -2367,7 +2400,7 @@ SOL.primes = [
     items: [{ q: 'the 25 primes up to 100', a: PRIMES.filter(p => p < 100).join(', ') }], wide: true },
   { ref: 'Page 9', title: 'Underline the primes, then list the first ten',
     items: [{ q: '7 9 11 100 51 18 2 1 61 53 3 4 5 13 23 25 27 29 38 63 73', a: '7, 11, 2, 61, 53, 3, 5, 13, 23, 29, 73',
-      w: 'not prime: 9 = 3 × 3, 100, 51 = 3 × 17, 18, 1 (only one divisor), 4, 25 = 5 × 5, 27 = 3 × 9, 38, 63 = 7 × 9' },
+      w: 'not prime: 1 (only one divisor); 4, 18, 38 and 100 are even; 9 = 3 × 3; 25 = 5 × 5; 27 = 3 × 9; 51 = 3 × 17; 63 = 7 × 9' },
       { q: 'the first 10 prime numbers', a: '2 ; 3 ; 5 ; 7 ; 11 ; 13 ; 17 ; 19 ; 23 ; 29' }], wide: true },
 ];
 
@@ -2397,7 +2430,7 @@ SOL.gcd = [
     steps: [{ h: 'Worked example: h) 780 and 3600', html: `${ladders([780, 3600])}${gcdRings([780, 3600])}<div class="calc">GCD = 2 × 2 × 3 × 5 = <span class="hl">60</span></div>` }],
     items: [[27, 36], [80, 84], [24, 60], [64, 75], [128, 192], [144, 168], [12, 34, 44], [780, 3600]].map((n, i) => gcdItem('abcdefgh'[i] + ')', n)) },
   { ref: 'Task 9 · Ex 2', title: 'Which numbers are coprime?', think: 'Look for any common divisor greater than 1. The divisibility rules help with big numbers.',
-    items: [coprimeItem('a)', 28, 35, 'no: 28 = 4 × 7 and 35 = 5 × 7 share the divisor 7'),
+    items: [coprimeItem('a)', 28, 35, '28 = 4 × 7 and 35 = 5 × 7, so 7 divides both'),
       { q: 'b) 470232 and 236426', a: 'no, not coprime', w: 'both are even, so 2 divides both' }, coprimeItem('c)', 13, 421, '13 is prime and 421 ÷ 13 = 32 remainder 5, so D₁₃ ∩ D₄₂₁ = { 1 }'),
       { q: 'd) 111111 and 3333333', a: 'no, not coprime', w: 'digit sums 6 and 21: both are divisible by 3' },
       { q: 'e) 424 and 425', a: 'yes, coprime', w: 'consecutive numbers: a common divisor would also have to divide 425 − 424 = 1' }] },
@@ -2405,8 +2438,8 @@ SOL.gcd = [
 SOL.lcm = [
   { ref: 'Method 1', title: 'LCM with lists of multiples', kind: 'LCM',
     think: 'Count up in steps of each number. The first number after 0 that appears in both lists is the LCM.',
-    steps: [{ h: 'The booklet’s lines: 24 and 40', html: `${multLists(24, 40)}<div class="calc">LCM(24, 40) = <span class="hl">120</span></div>` },
-      { h: 'The booklet’s text: 12 and 15', html: `${multLists(12, 15)}<div class="calc">LCM(12, 15) = <span class="hl">60</span></div><p class="snote">The booklet’s sentence says 12 and 15, but the lines below it say M₂₄ and M₄₀. Both are worked out here.</p>` }] },
+    steps: [{ h: '24 and 40', html: `${multLists(24, 40)}<div class="calc">LCM(24, 40) = <span class="hl">120</span></div>` },
+      { h: 'Another example: 12 and 15', html: `${multLists(12, 15)}<div class="calc">LCM(12, 15) = <span class="hl">60</span></div>` }] },
   { ref: 'Method 2', title: 'LCM of 36 and 30 with prime factors', kind: 'LCM',
     think: 'Factorise both numbers. Take every prime that appears, as often as it appears in the number where it appears most.',
     steps: [{ h: 'Factorise', html: ladders([36, 30]) }, { h: 'Circle each prime where it appears most', html: `${lcmRings([36, 30])}<div class="calc">2 × 2 and 3 × 3 from 36, 5 from 30<br>LCM(36, 30) = 2 × 2 × 3 × 3 × 5 = <span class="hl">180</span></div>` }],
@@ -2430,7 +2463,7 @@ SOL.lcm = [
     q: 'Two lengths of fabric are 286 cm and 110 cm long. They are cut into strips of equal width, as wide as possible, with nothing left over. How wide is one strip?',
     think: 'Nothing left over → the width divides both lengths. As wide as possible → the <b>greatest</b> common divisor.',
     steps: [{ h: 'Factorise', html: ladders([286, 110]) }, { h: 'Shared primes', html: `${gcdRings([286, 110])}<div class="calc">GCD(286, 110) = 2 × 11 = <span class="hl">22</span></div>` },
-      { h: 'Cut the strips', html: `<div class="calc">286 ÷ 22 = 13 strips · 110 ÷ 22 = 5 strips · 13 + 5 = <span class="hl">18</span> strips</div>${fig(fabricSVG(), 'Drawn to scale: every strip is 22 cm.', 'Cut the strips again')}` }],
+      { h: 'Cut the strips', html: `<div class="calc">286 ÷ 22 = 13 strips<br>110 ÷ 22 = 5 strips<br>13 + 5 = <span class="hl">18</span> strips</div>${fig(fabricSVG(), 'Drawn to scale: every strip is 22 cm.', 'Cut the strips again')}` }],
     answer: 'Each strip is 22 cm wide, giving 13 + 5 = 18 strips.' },
 ];
 
@@ -2448,10 +2481,10 @@ SOL.lcm = [
       steps: [{ h: 'Find the rules', html: `${chainHTML([4096, 2048, 1024, 512, 256, 128, 64, 32], ['÷ 2'], [1, 2, 3])}${chainHTML([3, 7, 15, 31, 63, 127, 255, 511], ['× 2 + 1'], [1, 2, 3, 4])}` }],
       items: [{ q: 'first row', a: '4096, 2048, 1024, 512, 256, 128, 64, 32', w: 'rule: ÷ 2' }, { q: 'second row', a: '3, 7, 15, 31, 63, 127, 255, 511', w: 'rule: × 2 + 1' }], wide: true },
     { ref: 'Ex 3', title: 'Magic square and pyramid',
-      steps: [{ h: 'a) magic square, sum 15', html: `<div class="vis">${magicHTML([[2, 7, 6], [9, 5, 1], [4, 3, 8]], [0, 0, 1, 0, 1, 0, 0, 1, 0], 'Sum: 15')}<div class="calc">middle: 15 ÷ 3 = 5 ✓<br>diagonal: 15 − 6 − 5 = 4<br>middle column: 15 − 5 − 3 = 7<br>top row: 15 − 7 − 6 = 2 …</div></div>` },
+      steps: [{ h: 'a) magic square, sum 15', html: `<div class="vis">${magicHTML([[2, 7, 6], [9, 5, 1], [4, 3, 8]], [0, 0, 1, 0, 1, 0, 0, 1, 0], 'Sum: 15')}<div class="calc">middle: 15 ÷ 3 = 5 ✓<br>diagonal: 15 − 6 − 5 = 4<br>middle column: 15 − 5 − 3 = 7<br>top row: 15 − 7 − 6 = 2<br>left column: 15 − 2 − 4 = 9<br>middle row: 15 − 9 − 5 = 1<br>bottom row: 15 − 4 − 3 = 8</div></div>` },
         { h: 'b) addition pyramid', html: `<div class="vis">${pyrHTML(cpSol, cpG)}<div class="calc">76 + 145 = 221<br>512 − 221 = 291<br>291 − 76 = 215<br>235 − 215 = 20<br>235 + 291 = 526<br>526 + 512 = 1038</div></div>` }] },
     { ref: 'Ex 4', title: 'Calculate, writing the calculation',
-      items: [['a) the sum of 31 and 65', '31 + 65 = 96'], ['b) double 81', '2 × 81 = 162'], ['c) the quotient of 164 and 4', '164 ÷ 4 = 41'], ['d) double 18, increased by 11', '2 × 18 + 11 = 47'],
+      items: [['a) the sum of 31 and 65', '31 + 65 = 96'], ['b) double 81', '2 × 81 = 162'], ['c) the quotient of 164 divided by 4', '164 ÷ 4 = 41'], ['d) double 18, increased by 11', '2 × 18 + 11 = 47'],
         ['e) three times the sum of 12 and 14', '3 × (12 + 14) = 78']].map(([q, a]) => ({ q, a })) },
     { ref: 'Ex 5', title: 'Ages and years of birth', think: `Use the current year, ${Y}.`,
       items: [{ q: 'born on 15 March 1968 → age', a: `${age} years old`, w: `${Y} − 1968 = ${Y - 1968}${afterBirthday ? '' : ', minus 1 because the birthday has not come yet this year'}` },
@@ -2650,14 +2683,15 @@ function subSteps(a, b) {
 // --- written multiplication of whole numbers (the decimal point is placed afterwards) ---
 function wmul(a, b, o = {}) {
   a = String(a); b = String(b);
-  const bd = b.split('').reverse(), parts = bd.map((c, i) => String(+a * +c) + '0'.repeat(i)).map(s => s.replace(/^0+(?=\d)/, ''));
+  const bd = b.split('').reverse(), keep = bd.map((c, i) => i).filter(i => bd[i] !== '0' || bd.every(c => c === '0'));
+  const shifts = keep, parts = keep.map(i => String(+a * +bd[i]) + '0'.repeat(i)).map(s => s.replace(/^0+(?=\d)/, ''));
   const res = String(+a * +b), W = Math.max(res.length, a.length, b.length + 1, ...parts.map(s => s.length)) + 1;
   const showParts = o.parts ?? parts.length, showRes = o.res !== false;
   const row = (s, sign = '', cls = '', zeroTail = 0) => { const pad = W - s.length - (sign ? 1 : 0); let h = (sign ? `<span class="sg ${cls}">${sign}</span>` : '');
     h = ('<span class="' + cls + '"></span>').repeat(Math.max(0, pad)) + h;
     s.split('').forEach((c, i) => { const ghost = i >= s.length - zeroTail; h += `<span class="${cls} ${ghost ? 'pad' : ''}">${ghost ? '' : c}</span>`; }); return h; };
   let h = row(a) + row(b, '×', 'ux');
-  if (bd.length > 1) { parts.slice(0, showParts).forEach((s, i) => h += row(s, i ? '+' : '', 'part' + (o.freshPart === i ? ' new' : ''), i)); for (let i = showParts; i < parts.length; i++) h += row('', '', ''); h += row(showRes ? res : '', '', 'res rl'); }
+  if (parts.length > 1) { parts.slice(0, showParts).forEach((s, i) => h += row(s, i ? '+' : '', 'part' + (o.freshPart === i ? ' new' : ''), shifts[i])); for (let i = showParts; i < parts.length; i++) h += row('', '', ''); h += row(showRes ? res : '', '', 'res rl'); }
   else h += row(showRes ? res : '', '', 'res');
   return `<div class="ccwrap"><div class="cc ${o.sm ? 'sm' : ''}" style="grid-template-columns:repeat(${W}, auto)">${h}</div></div>`;
 }
@@ -2704,11 +2738,12 @@ function ldivHTML(P, o = {}) {
       const inside = i >= start && i <= r.end, ch = inside ? r.txt[i - start] : (r.minus && i === start - 1 ? '−' : '');
       const bd = inside && r.bd && r.bd.includes(i) && !(o.hideNewBd && ri === upto - 1 && false);
       h += `<span class="${r.minus && inside ? 'ux' : ''} ${r.minus && i === start - 1 ? 'sg' : ''} ${bd ? 'bd' : ''}">${ch}</span>`;
-    } }); return h; };
+    } if (!br) h += '<span></span>'; }); return h; };
   const digit = (c, i) => `<span class="${i >= P.digits.length - P.ext ? 'pad' : ''} ${o.now === i ? 'now' : ''} ${br ? 'ov' : ''}">${c}${i === P.ilen - 1 && hasDec ? '<b class="dp">.</b>' : ''}</span>`;
   if (!br) {
-    let h = '<span></span>'; P.digits.forEach((c, i) => h += digit(c, i)); h += workRows();
-    return `<div class="ldwrap ${o.sm ? 'sm' : ''}"><div class="cc ${o.sm ? 'sm' : ''}" style="grid-template-columns:repeat(${N + 1}, auto)">${h}</div><div class="ldq">÷ ${P.d} = <b>${o.q ?? P.q}</b></div></div>`;
+    const Ls = P.steps[P.steps.length - 1], left = o.q === undefined && Ls ? (Ls.zero ? Ls.cur : Ls.rem) : 0;
+    let h = '<span></span>'; P.digits.forEach((c, i) => h += digit(c, i)); h += `<span class="ldq">÷ ${P.d} ${left ? '≈' : '='} <b>${o.q ?? P.q}${left ? '…' : ''}</b></span><span class="ldqgap"></span>` + workRows();
+    return `<div class="ldwrap ${o.sm ? 'sm' : ''}"><div class="cc ${o.sm ? 'sm' : ''}" style="grid-template-columns:repeat(${N + 1}, auto) auto">${h}</div></div>`;
   }
   let h = '<span></span><span class="qt"></span>';
   for (let i = 0; i < N; i++) { const v = i <= qUpto && P.qAt[i] !== undefined ? P.qAt[i] : '';
@@ -2789,14 +2824,17 @@ function oeAll(str) { // every line of working
 }
 function oeHTML(T, o = {}) { // o.ul: operator indices to underline, o.click: render operators as buttons
   const spans = new Map(); (o.ul || []).forEach(i => { const k = T[i]; const a = k.t === '^' ? i - 1 : i - 1, b = k.t === '^' ? i : i + 1; spans.set(a, 'open'); spans.set(b, (spans.get(b) === 'open' ? 'both' : 'close')); });
-  let h = '', depth = 0;
+  let h = '', depth = 0, bd = 0, closeAt = -1;   // bd: bracket depth; a bracket group and its power never break across lines
   T.forEach((k, i) => {
+    if (!o.click && k.t === '(' && bd++ === 0) h += '<span class="nw">';
     if (spans.get(i) === 'open' || spans.get(i) === 'both') { h += '<span class="ul">'; depth++; }
     if (k.t === 'n') h += `<span class="v">${oeNum(k.v)}</span>`;
     else if (k.t === '^') h += o.click ? `<button type="button" class="opb pw" data-op="${i}" aria-label="power ${k.e}">${k.e}</button>` : `<sup>${k.e}</sup>`;
     else if (k.t === 'op') h += o.click ? `<button type="button" class="opb" data-op="${i}">${k.v}</button>` : `<span class="o"> ${k.v} </span>`;
     else h += `<span class="gp">${k.t}</span>`;
     if (spans.get(i) === 'close' || spans.get(i) === 'both') { h += '</span>'; depth--; }
+    if (!o.click && k.t === ')' && --bd === 0) { if (T[i + 1] && T[i + 1].t === '^') closeAt = i + 1; else h += '</span>'; }
+    else if (i === closeAt) h += '</span>';
   });
   return h;
 }
@@ -2912,7 +2950,7 @@ function decReason(a, b) {
   const r = cmpDecStates(a, b), I = Math.max(a.split('.')[0].length, b.split('.')[0].length);
   if (r.p === null) return `Line up the decimal points and fill the gaps with zeros: every place is the same, so ${a} = ${b}.`;
   if (r.p >= 0 && a.split('.')[0].length !== b.split('.')[0].length) return `The whole-number parts are different: ${a.split('.')[0]} ${+a.split('.')[0] < +b.split('.')[0] ? '<' : '>'} ${b.split('.')[0]}.`;
-  return `Line up the decimal points. The first different digit is in the ${placeName(r.p)}: ${r.x} ${r.x < r.y ? '<' : '>'} ${r.y}.${r.p < 0 && dpOf(a) !== dpOf(b) ? ' More digits after the point does not mean greater!' : ''}`;
+  return `Line up the decimal points. The first different digit is in the ${placeName(r.p)}: ${r.x} ${r.x < r.y ? '<' : '>'} ${r.y}.${r.p < 0 && dpOf(a) !== dpOf(b) && (dpOf(a) > dpOf(b)) === (r.x < r.y) ? ' More digits after the point does not mean greater!' : ''}`;
 }
 function showDcompare() {
   const S = (a, b, o) => ({ ...o, a, b });
@@ -3275,7 +3313,36 @@ function tryOrder(expr) {
 // ================= Unit 2 · Solutions =================
 const negNote = '<p class="snote">Careful: the result is negative, so it is not a natural number. S1 has not met negative numbers yet.</p>';
 const oeItem = (label, ex, note) => ({ q: `${label} ${oeHTML(oeParse(ex))}`, a: `= ${oeResult(ex)}`, w: oeWork(ex, { sm: true }) + (note || '') });
-const ld = (a, d, o = {}) => ldivHTML(ldivPlan(a, d, o.max ?? 6), { sm: true });
+const solFig = (fig, lines) => `<div class="solfig"><div class="fig">${fig}</div><ol class="howto">${lines.map(l => `<li>${l}</li>`).join('')}</ol></div>`;
+function ldLines(P) {
+  const L = [], ext0 = P.digits.length - P.ext;
+  P.steps.forEach((s, k) => {
+    const dig = P.digits[s.j], extra = s.j >= ext0;
+    let t = k === 0 ? '' : extra ? `No digits left, so bring down a <b>0</b> → ${s.cur}. ` : `Bring down the ${dig} → <b>${s.cur}</b>. `;
+    if (s.point) t = `We now pass the decimal point, so write the <b>point</b> in the answer. ` + t;
+    t += s.zero ? `${P.d} does not go into ${s.cur}: write <b>0</b> in the answer.`
+      : `${P.d} goes into ${s.cur} <b>${s.qd}</b> time${s.qd > 1 ? 's' : ''}: ${s.qd} × ${P.d} = ${s.prod}, and ${s.cur} − ${s.prod} = ${s.rem}.`;
+    L.push(t);
+  });
+  const last = P.steps[P.steps.length - 1];
+  L.push(last && (last.zero ? last.cur : last.rem) === 0 ? `The remainder is 0, so we stop. <b>${P.dividend} ÷ ${P.d} = ${P.q}</b>` : `The division does not end, so we stop here: <b>${P.dividend} ÷ ${P.d} ≈ ${P.q}…</b>`);
+  return L;
+}
+const ld = (a, d, o = {}) => { const P = ldivPlan(a, d, o.max ?? 6); return solFig(ldivHTML(P, { sm: true }), ldLines(P)); };
+function wmLines(a, b) {
+  const bd = String(b).split('').reverse(), L = []; let rows = 0;
+  bd.forEach((c, i) => {
+    if (c === '0' && bd.length > 1) { L.push(`The ${['ones', 'tens', 'hundreds', 'thousands'][i] || 'next'} digit is <b>0</b>: no row. The next row moves one more place to the left.`); return; }
+    rows++; L.push(`${a} × ${c} = <b>${+a * +c}</b>${i ? `, written ${i} place${i > 1 ? 's' : ''} to the left (it is really × ${c}${'0'.repeat(i)})` : ''}.`);
+  });
+  if (rows > 1) L.push(`Add the rows: <b>${+a * +b}</b>.`);
+  return L;
+}
+// written multiplication of two decimals, with the decimal places counted at the end
+const wmx = (a, b) => { const ai = a.replace('.', ''), bi = b.replace('.', ''), k = dpOf(a) + dpOf(b), res = String(+ai * +bi), ans = k ? (res.padStart(k + 1, '0').slice(0, -k) + '.' + res.padStart(k + 1, '0').slice(-k)) : res;
+  const L = [`Leave out the decimal points: <b>${ai.replace(/^0+(?=\d)/, '')} × ${bi.replace(/^0+(?=\d)/, '')}</b>.`, ...wmLines(ai.replace(/^0+(?=\d)/, ''), bi.replace(/^0+(?=\d)/, '')),
+    `Count the decimal places: ${a} has ${dpOf(a)}, ${b} has ${dpOf(b)}, so the answer has <b>${dpOf(a)} + ${dpOf(b)} = ${k}</b>.`, `<b>${a} × ${b} = ${ans}</b>`];
+  return solFig(wmul(ai.replace(/^0+(?=\d)/, ''), bi.replace(/^0+(?=\d)/, ''), { sm: true }), L); };
 const lastCarries = st => st.steps[st.steps.length - 1].carries;
 
 SOL.placevalue = [
@@ -3297,8 +3364,8 @@ SOL.dline = [
     think: 'First work out what one small step is worth: divide the distance between the two labelled numbers by the number of steps between them.',
     steps: [
       { h: 'a) from 1 to 4: 30 steps of 0.1', html: tline({ a: 10, b: 52, d: 1, label: 10, mid: 5, min: 13, marks: { 17: 'A', 25: 'B', 33: 'C', 50: 'D' }, labelFn: v => v === 10 || v === 40 ? unsc(v, 1) : '' }) + '<p class="snote">4 − 1 = 3, split into 30 steps: each step is 0.1.</p>' },
-      { h: 'b) from 1.3 to 1.6: 30 steps of 0.01', html: tline({ a: 120, b: 162, d: 2, label: 10, mid: 5, min: 13, marks: { 123: 'A', 137: 'B', 145: 'C', 157: 'D' }, labelFn: v => v === 130 || v === 160 ? unsc(v, 2) : '' }) },
-      { h: 'c) from 0.9 to 0.93: 30 steps of 0.001', html: tline({ a: 900, b: 945, d: 3, label: 10, mid: 5, min: 12, marks: { 904: 'A', 918: 'B', 926: 'C', 940: 'D' }, labelFn: v => v === 900 || v === 930 ? unsc(v, 3) : '' }) }],
+      { h: 'b) from 1.3 to 1.6: 30 steps of 0.01', html: '<p class="snote">1.6 − 1.3 = 0.3, split into 30 steps: each step is 0.01.</p>' + tline({ a: 120, b: 162, d: 2, label: 10, mid: 5, min: 13, marks: { 123: 'A', 137: 'B', 145: 'C', 157: 'D' }, labelFn: v => v === 130 || v === 160 ? unsc(v, 2) : '' }) },
+      { h: 'c) from 0.9 to 0.93: 30 steps of 0.001', html: '<p class="snote">0.93 − 0.9 = 0.03, split into 30 steps: each step is 0.001.</p>' + tline({ a: 900, b: 945, d: 3, label: 10, mid: 5, min: 12, marks: { 904: 'A', 918: 'B', 926: 'C', 940: 'D' }, labelFn: v => v === 900 || v === 930 ? unsc(v, 3) : '' }) }],
     items: [{ q: 'a)', a: 'A 1.7 ; B 2.5 ; C 3.3 ; D 5' }, { q: 'b)', a: 'A 1.23 ; B 1.37 ; C 1.45 ; D 1.57' }, { q: 'c)', a: 'A 0.904 ; B 0.918 ; C 0.926 ; D 0.94' }], wide: true },
   { ref: 'Task 2 · Ex 5', title: 'Which number lies exactly halfway?',
     think: 'Halfway = add the two numbers and divide by 2.',
@@ -3334,13 +3401,13 @@ SOL.dmul = [
     q: 'The room is 4.79 m long and 4 m wide. The carpet costs €9.89 per m². How much does the carpet cost?',
     think: 'Estimate first. Then multiply without the decimal points and count the decimal places.',
     steps: [{ h: 'Estimate the area', html: '<div class="calc">4.79 ≈ 5 → 5 × 4 = <span class="hl">20 m²</span></div>' },
-      { h: 'Exact area', html: `${wmul('479', '4', { sm: true })}<div class="calc">479 × 4 = 1916 → 2 + 0 = 2 decimal places → <span class="hl">19.16 m²</span></div>` },
-      { h: 'Price', html: `${wmul('1916', '989', { sm: true })}<div class="calc">1916 × 989 = 1894924 → 2 + 2 = 4 decimal places → 189.4924<br>a price has 2 decimal places: <span class="hl">€189.49</span></div>` }],
-    answer: 'The room is 19.16 m² and the carpet costs €189.49 (estimate: about €190 ✓).' },
+      { h: 'Exact area', html: `${wmx('4.79', '4')}<div class="calc">Area = 4.79 m × 4 m = <span class="hl">19.16 m²</span></div>` },
+      { h: 'Price', html: `${wmx('19.16', '9.89')}<div class="calc">A price has 2 decimal places: 189.4924 ≈ <span class="hl">€189.49</span></div>` }],
+    answer: 'The room is 19.16 m² and the carpet costs €189.49. Check: 20 m² × €10 = €200, which is close ✓' },
   { ref: 'Task 2 · Ex 1', title: 'Calculate in writing',
     think: 'Multiply the whole numbers, then count the decimal places of both factors.',
-    steps: [{ h: 'a) 5689.75 × 0.403', html: `${wmul('568975', '403', { sm: true })}<div class="calc">2 + 3 = 5 decimal places → <span class="hl">2292.96925</span></div>` },
-      { h: 'b) 203.09 × 7.03', html: `${wmul('20309', '703', { sm: true })}<div class="calc">2 + 2 = 4 decimal places → <span class="hl">1427.7227</span></div>` }],
+    steps: [{ h: 'a) 5689.75 × 0.403', html: wmx('5689.75', '0.403') },
+      { h: 'b) 203.09 × 7.03', html: wmx('203.09', '7.03') }],
     items: [{ q: 'a) 5689.75 × 0.403', a: dMul('5689.75', '0.403') }, { q: 'b) 203.09 × 7.03', a: dMul('203.09', '7.03') }] },
   { ref: 'Task 2 · Ex 8', title: 'Multiplication pyramids',
     think: 'Each brick is the <b>product</b> of the two bricks below it. In b) work backwards: a missing factor = product ÷ the other factor.',
@@ -3350,7 +3417,7 @@ SOL.dmul = [
 SOL.pow10 = [
   { ref: 'Task 2 · Ex 7', title: 'Fill in the missing operation',
     think: 'Is the result bigger (× 10, 100, 1000) or smaller (÷)? Then count how many places the decimal point has moved.',
-    steps: [{ h: 'Worked example: 0.933 … = 0.0933', html: `${shiftGrid('0.933', -1, { label: '÷ 10', sm: true })}<p>The result is smaller and every digit moved 1 place to the right: <b>÷ 10</b>.</p>` }],
+    steps: [{ h: 'Worked example: 0.933 … = 0.0933', html: `${shiftGrid('0.933', -1, { label: '÷ 10', sm: true })}<p>The result is smaller and every digit moved 1 place to the right (the point moved 1 place to the left): <b>÷ 10</b>.</p>` }],
     items: [['14.25', 1], ['0.933', -1], ['6.42', -3], ['14.25', -1], ['0.933', 2], ['40', -3], ['14.25', -3], ['0.0933', 3], ['0.007', 3], ['14.25', 2], ['930', -4], ['0.012', 5]].map(([b, k]) => {
       const lab = (k > 0 ? '× ' : '÷ ') + 10 ** Math.abs(k);
       return { q: `${b} … = ${shiftPt(b, k)}`, a: lab, w: `the point moves ${Math.abs(k)} place${Math.abs(k) > 1 ? 's' : ''} to the ${k > 0 ? 'right' : 'left'}` }; }) },
@@ -3362,12 +3429,12 @@ SOL.ddiv = [
     answer: '244.44 ÷ 18 = 13.58: each pupil gets €13.58.' },
   { ref: 'Task 2 · Ex 2', title: 'Divide in writing',
     think: 'The divisor must be a whole number: move the decimal point in <b>both</b> numbers by the same number of places.',
-    steps: [{ h: 'a) 4.68 ÷ 3.9 = 46.8 ÷ 39', html: ld('46.8', 39) }, { h: 'b) 788.80 ÷ 3.2 = 7888 ÷ 32', html: ld('7888', 32) }],
+    steps: [{ h: 'a) 4.68 ÷ 3.9 = 46.8 ÷ 39', html: convHTML('4.68', '3.9', 1) + ld('46.8', 39) }, { h: 'b) 788.80 ÷ 3.2 = 7888 ÷ 32', html: convHTML('788.8', '3.2', 1) + ld('7888', 32) }],
     items: [{ q: 'a) 4.68 ÷ 3.9', a: '1.2' }, { q: 'b) 788.80 ÷ 3.2', a: '246.5' }] },
   { ref: 'Task 2 · Ex 3', title: 'Divide and round to 1 decimal place',
     think: 'Calculate one place further than you need (the hundredths). If that digit is 5 or more, round up.',
-    steps: [{ h: 'a) 763.4 ÷ 75', html: `${ld('763.4', 75, { max: 3 })}<div class="calc">10.17… → hundredths 7 ≥ 5 → <span class="hl">≈ 10.2</span></div>` },
-      { h: 'b) 27.36 ÷ 2.45 = 2736 ÷ 245', html: `${ld('2736', 245, { max: 3 })}<div class="calc">11.16… → hundredths 6 ≥ 5 → <span class="hl">≈ 11.2</span></div>` }],
+    steps: [{ h: 'a) 763.4 ÷ 75', html: `${ld('763.4', 75, { max: 2 })}<div class="calc">10.17… → hundredths 7 ≥ 5 → <span class="hl">≈ 10.2</span></div>` },
+      { h: 'b) 27.36 ÷ 2.45 = 2736 ÷ 245', html: `${convHTML('27.36', '2.45', 2)}${ld('2736', 245, { max: 2 })}<div class="calc">11.16… → hundredths 6 ≥ 5 → <span class="hl">≈ 11.2</span></div>` }],
     items: [{ q: 'a) 763.4 ÷ 75', a: '≈ 10.2' }, { q: 'b) 27.36 ÷ 2.45', a: '≈ 11.2' }] },
 ];
 SOL.dproblems = [
@@ -3376,6 +3443,7 @@ SOL.dproblems = [
     answer: '178.32 − 35.86 = 142.46: the new balance is €142.46.' },
   { ref: 'Ex 10', title: 'Drinks at the sports day', q: '178 bottles at €1.20, 156 bottles at €1.25 and 38 bottles at 95 cents. What was the total income?',
     think: '95 cents = €0.95.',
+    steps: [{ h: '178 × 1.20', html: wmx('178', '1.2') }, { h: '156 × 1.25', html: wmx('156', '1.25') }, { h: '38 × 0.95', html: wmx('38', '0.95') }],
     items: [{ q: '178 × 1.20', a: '€213.60' }, { q: '156 × 1.25', a: '€195.00' }, { q: '38 × 0.95', a: '€36.10' }, { q: 'total', a: '213.60 + 195.00 + 36.10 = €444.70' }],
     answer: 'The total income was €444.70.' },
   { ref: 'Ex 11', title: 'The healthy class party', q: 'Mareike and Jo have €20. How much do the vegetables cost? Is the rest enough for parsley (€1.15), chives (€1.15) and yoghurt (€1.25) for a dip?',
@@ -3386,13 +3454,14 @@ SOL.dproblems = [
     answer: 'The vegetables cost €18.22. Only €1.78 is left, so it is not enough for the dip (€3.55).' },
   { ref: 'Ex 12', title: 'Sending books', q: 'Parcels may weigh at most 20 kg. A book weighs 0.534 kg and the box weighs 800 g. How many books fit in one parcel?',
     steps: [{ h: 'Weight left for the books', html: '<div class="calc">800 g = 0.8 kg ; 20 − 0.8 = <span class="hl">19.2 kg</span></div>' },
-      { h: 'How many times 0.534?', html: `<div class="est"><span>19.2 ÷ 0.534</span><span>× 1000 both</span><span class="ok">19200 ÷ 534</span></div>${ld('19200', 534, { max: 1 })}<p class="snote">35 books weigh 35 × 0.534 = 18.69 kg ✓ ; 36 books would weigh 19.224 kg, too much.</p>` }],
+      { h: 'How many times 0.534?', html: `${convHTML('19.2', '0.534', 3)}${ld('19200', 534, { max: 1 })}<p class="snote">35 books weigh 35 × 0.534 = 18.69 kg ✓ ; 36 books would weigh 19.224 kg, too much.</p>` }],
     answer: 'At most 35 books.' },
   { ref: 'Ex 13', title: 'The lion and the wood mouse', q: 'Lion: body 1.8 m, jump 4.5 m. Wood mouse: body 0.9 dm, jump 0.72 m. How many times their body length can they jump? How far would a 1.50 m child jump?',
     think: 'Use the same unit: 0.9 dm = 0.09 m.',
     items: [{ q: 'lion', a: '4.5 ÷ 1.8 = 2.5 times' }, { q: 'wood mouse', a: '0.72 ÷ 0.09 = 8 times' }, { q: 'compared', a: '8 ÷ 2.5 = 3.2', w: 'the mouse jumps 3.2 times as far for its size' },
       { q: 'child like a lion', a: '1.50 × 2.5 = 3.75 m' }, { q: 'child like a wood mouse', a: '1.50 × 8 = 12 m' }] },
   { ref: 'Ex 14', title: 'The street party', q: '58 participants, 39 of them children, share €592.90. An adult counts as one person and a child as half a person. What do Mr and Mrs Leyens pay for themselves and their three children?',
+    steps: [{ h: 'One adult: 592.90 ÷ 38.5 = 5929 ÷ 385', html: convHTML('592.9', '38.5', 1) + ld('5929', 385) }],
     items: [{ q: 'adults', a: '58 − 39 = 19' }, { q: 'persons to share by', a: '19 + 39 ÷ 2 = 19 + 19.5 = 38.5' }, { q: 'one adult', a: '592.90 ÷ 38.5 = €15.40' }, { q: 'one child', a: '15.40 ÷ 2 = €7.70' },
       { q: 'the Leyens family', a: '2 × 15.40 + 3 × 7.70 = €53.90' }],
     answer: 'The Leyens family pays €53.90.' },
@@ -3400,7 +3469,7 @@ SOL.dproblems = [
 SOL.powers = [
   { ref: 'Page 7', title: 'Powers', think: 'The base is multiplied by itself; the exponent says how many times.',
     steps: [{ h: 'Base and exponent', html: powBig(4, 3) }],
-    items: [{ q: '4³', a: '4 × 4 × 4 = 64' }, { q: '5²', a: '5 × 5 = 25' }, { q: '2⁴', a: '2 × 2 × 2 × 2 = 16' }, { q: '1⁵', a: '1' }, { q: '5¹', a: '5' }, { q: '5⁰', a: '1' }, { q: '0⁶', a: '0' }] },
+    items: [{ q: '4³', a: '4 × 4 × 4 = 64' }, { q: '5²', a: '5 × 5 = 25' }, { q: '2⁴', a: '2 × 2 × 2 × 2 = 16' }, { q: '1⁵', a: '1', w: '1 × 1 × 1 × 1 × 1' }, { q: '5¹', a: '5', w: 'only one 5' }, { q: '5⁰', a: '1', w: 'any number (not 0) to the power 0 is 1' }, { q: '0⁶', a: '0', w: '0 × 0 × 0 × 0 × 0 × 0' }] },
 ];
 SOL.order = [
   { ref: 'Page 7', title: 'Which operations come first?',
@@ -3419,15 +3488,19 @@ SOL.order = [
 ];
 SOL.checkout2 = [
   { ref: 'Ex 1', title: 'Calculate in writing',
-    steps: [{ h: 'a) 5689.75 × 0.403', html: `${wmul('568975', '403', { sm: true })}<div class="calc">5 decimal places → <span class="hl">2292.96925</span></div>` },
-      { h: 'b) 948.06 ÷ 45.8 = 9480.6 ÷ 458', html: ld('9480.6', 458) }],
+    steps: [{ h: 'a) 5689.75 × 0.403', html: wmx('5689.75', '0.403') },
+      { h: 'b) 948.06 ÷ 45.8 = 9480.6 ÷ 458', html: convHTML('948.06', '45.8', 1) + ld('9480.6', 458) }],
     items: [{ q: 'a) 5689.75 × 0.403', a: '2292.96925' }, { q: 'b) 948.06 ÷ 45.8', a: '20.7' }] },
   { ref: 'Ex 2', title: 'Delivering bread rolls', q: 'Kevin works 6 days at €8.40 a day; Dennis works 4 days. Together they get €74.80. How much does Dennis earn per day?',
     items: [{ q: 'Kevin', a: '6 × 8.40 = €50.40' }, { q: 'Dennis in total', a: '74.80 − 50.40 = €24.40' }, { q: 'Dennis per day', a: '24.40 ÷ 4 = €6.10' }],
     answer: 'Dennis earns €6.10 per day.' },
-  { ref: 'Ex 3', title: 'The class trip to Strasbourg', q: '53 pupils. Bus €48.50 per pupil, hotel €26.80 per night, 5 days, plus €65 per pupil for other costs. How much must the teacher collect? €885.10 is left over at the end: how much does each pupil get back?',
-    think: '5 days = 4 nights.',
-    items: [{ q: 'per pupil', a: '48.50 + 4 × 26.80 + 65 = €220.70' }, { q: 'in total', a: '53 × 220.70 = €11 697.10', w: 'if you count 5 nights: 247.50 per pupil, €13 117.50 in total' }, { q: 'money back per pupil', a: '885.10 ÷ 53 = €16.70' }] },
+  { ref: 'Ex 3', title: 'The class trip to Strasbourg', q: '53 pupils go to Strasbourg. The bus costs €48.50 per pupil. The hotel costs €26.80 per pupil per night. They stay for 5 days. Each pupil also pays €65 for other costs. How much must the teacher collect in total? At the end €885.10 is left over and shared fairly. How much does each pupil get back?',
+    think: 'They stay 5 days, so they sleep <b>4 nights</b> at the hotel.',
+    steps: [{ h: 'Cost for one pupil', html: '<div class="calc">hotel: 4 × €26.80 = €107.20<br>€48.50 + €107.20 + €65 = <span class="hl">€220.70</span></div>' },
+      { h: 'For 53 pupils: 220.70 × 53', html: wmx('220.70', '53') },
+      { h: 'Money back: 885.10 ÷ 53', html: ld('885.10', 53) }],
+    items: [{ q: 'per pupil', a: '48.50 + 4 × 26.80 + 65 = €220.70' }, { q: 'in total', a: '53 × 220.70 = €11&nbsp;697.10', w: '(if you count 5 nights: €247.50 per pupil, €13&nbsp;117.50 in total)' }, { q: 'money back per pupil', a: '885.10 ÷ 53 = €16.70' }],
+    answer: 'The teacher collects €11&nbsp;697.10. Each pupil gets €16.70 back.' },
   { ref: 'Ex 4', title: 'Order of operations', items: [oeItem('', '(2^3 − 6)^4 + (3^2 − 7)^2'), oeItem('', '2^2 × 5^2 − 3^3 + 2^3 × 34')] },
 ];
 
@@ -3460,24 +3533,24 @@ function thermoSVG(t, o = {}) {
   const lo = -15, hi = 35, y = v => 30 + (hi - v) * 6, x0 = 70;
   const ticks = []; for (let v = lo; v <= hi; v += 5) ticks.push(`<line class="tick" x1="${x0 + 14}" x2="${x0 + 26}" y1="${y(v)}" y2="${y(v)}"/><text x="${x0 + 32}" y="${y(v) + 5}" font-size="15" class="${v < 0 ? 'tneg' : v > 0 ? 'tpos' : ''}">${zs(v)}</text>`);
   const top = y(t);
-  return `<svg viewBox="0 0 250 370" class="thermo" role="img" aria-label="Thermometer showing ${zs(t)} °C">
+  return `<svg viewBox="0 0 290 370" class="thermo" role="img" aria-label="Thermometer showing ${zs(t)} °C">
     <rect x="${x0 - 12}" y="18" width="24" height="${y(lo) - 18 + 10}" rx="12" class="tglass"/>
     <rect x="${x0 - 6}" y="${top}" width="12" height="${y(lo) - top + 14}" class="tmerc"/>
     <circle cx="${x0}" cy="${y(lo) + 32}" r="22" class="tbulb"/>
     <line x1="${x0 - 22}" x2="${x0 + 22}" y1="${y(0)}" y2="${y(0)}" class="tzero"/>
     ${ticks.join('')}
-    <text x="${x0 + 80}" y="${top + 6}" font-size="22" font-weight="700" class="${t < 0 ? 'tneg' : 'tpos'}">${zs(t)} °C</text>
-    ${o.from !== undefined ? `<path d="M${x0 + 120} ${y(o.from)} L${x0 + 120} ${y(t) - 8}" class="tdrop" marker-end="url(#ah)"/><text x="${x0 + 128}" y="${(y(o.from) + y(t)) / 2}" font-size="15" class="tneg">− ${o.from - t}</text>` : ''}
+    <text x="${x0 + 66}" y="${top + 6}" font-size="22" font-weight="700" class="${t < 0 ? 'tneg' : 'tpos'}">${zs(t)} °C</text>
+    ${o.from !== undefined ? `<path d="M${x0 + 165} ${y(o.from)} L${x0 + 165} ${y(t) - 8}" class="tdrop" marker-end="url(#ah)"/><text x="${x0 + 173}" y="${(y(o.from) + y(t)) / 2}" font-size="15" class="tneg">− ${o.from - t}</text>` : ''}
     <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="tdropfill"/></marker></defs>
   </svg>`;
 }
 
 function showZintro() {
   const steps = [
-    { h: 'By the pool', say: 'A summer day by the pool. The thermometer shows <b>28 °C</b>.', t: 28 },
-    { h: 'It gets colder', say: 'Now the temperature drops by <b>35 °C</b>. 28 − 35 … we go past 0!', t: -7, from: 28 },
-    { h: 'Below zero', say: 'The temperature is now <b>−7 °C</b>. That is <b>colder</b> than 0 °C. So there are numbers <b>smaller than 0</b>.', t: -7, from: 28 },
-    { h: 'Negative and positive', say: 'Numbers smaller than 0 are <b>negative</b> numbers. They have the sign <b>−</b>. Numbers greater than 0 are <b>positive</b>. They have the sign <b>+</b> (we often leave it out).', t: -7, line: true },
+    { h: 'By the pool', say: 'A summer day by the pool. The thermometer shows <b>29 °C</b>.', t: 29 },
+    { h: 'It gets colder', say: 'Now the temperature drops by <b>35 °C</b>. 29 − 35 … we go past 0!', t: -6, from: 29 },
+    { h: 'Below zero', say: 'The temperature is now <b>−6 °C</b>. That is <b>colder</b> than 0 °C. So there are numbers <b>smaller than 0</b>.', t: -6, from: 29 },
+    { h: 'Negative and positive', say: 'Numbers smaller than 0 are <b>negative</b> numbers. They have the sign <b>−</b>. Numbers greater than 0 are <b>positive</b>. They have the sign <b>+</b> (we often leave it out).', t: -6, line: true },
     { h: 'Turn it on its side', say: 'Lay the thermometer on its side and you get the <b>number line</b>. Negative numbers on the left, positive numbers on the right, 0 in the middle.', line: true },
     { h: 'The natural numbers ℕ', say: 'Remember Unit 1: the numbers we count with, <b>ℕ = { 0 ; 1 ; 2 ; 3 ; … }</b>. They only go to the right of 0.', line: true, set: 'N' },
     { h: 'The integers ℤ', say: 'Add the negative whole numbers and you get the <b>integers</b>: <b>ℤ = { … ; −3 ; −2 ; −1 ; 0 ; 1 ; 2 ; 3 ; … }</b>. They go on forever in <b>both</b> directions.', line: true, set: 'Z' },
@@ -3489,7 +3562,7 @@ function showZintro() {
     steps,
     render: st => {
       $('zt').innerHTML = st.t !== undefined && !st.line ? `<div class="figure" style="max-width:280px">${thermoSVG(st.t, st)}</div>` : '';
-      $('zlbox').innerHTML = st.line ? zline(-8, 8, { state: v => st.set === 'N' ? (v >= 0 ? 'in' : 'off') : st.set === 'Z' ? 'in' : (st.t !== undefined && v === st.t ? 'mark' : ''), top: v => st.t !== undefined && !st.set && v === st.t ? '−7 °C' : '' })
+      $('zlbox').innerHTML = st.line ? zline(-8, 8, { state: v => st.set === 'N' ? (v >= 0 ? 'in' : 'off') : st.set === 'Z' ? 'in' : (st.t !== undefined && v === st.t ? 'mark' : ''), top: v => st.t !== undefined && !st.set && v === st.t ? '−6 °C' : '' })
         + `<div class="zlegend"><span class="neg">◀ negative numbers</span><span class="zero">0</span><span class="pos">positive numbers ▶</span></div>` : '';
       $('zset').innerHTML = st.set ? `<div class="result fresh">${st.set === 'N' ? 'ℕ = { 0 ; 1 ; 2 ; 3 ; … }' : 'ℤ = { … ; −3 ; −2 ; −1 ; 0 ; 1 ; 2 ; 3 ; … }'}</div>` : '';
       $('zsort').innerHTML = st.sort ? `<div class="zones"><div class="zone in"><h4><b>∈ ℤ</b>integers</h4><div class="cards"><span class="card">−12</span><span class="card">5</span><span class="card">0</span><span class="card">−1</span></div></div>
@@ -3830,21 +3903,23 @@ function showZdiv() {
 
 // ---------- Section V: the coordinate system ----------
 function coordSVG(o = {}) {
-  const m = o.m || 6, c = o.cell || 34, pad = 30, W = 2 * m * c + 2 * pad, X = v => pad + (v + m) * c, Y = v => pad + (m - v) * c;
+  const m = o.m || 6, c = o.cell || 34, pad = 30;
+  const [x0, x1] = o.xr || [-m, m], [y0, y1] = o.yr || [-m, m], ls = o.lstep || 1;
+  const Wd = (x1 - x0) * c + 2 * pad, Ht = (y1 - y0) * c + 2 * pad, X = v => pad + (v - x0) * c, Y = v => pad + (y1 - v) * c;
   const g = [];
-  for (let v = -m; v <= m; v++) { g.push(`<line class="cg" x1="${X(v)}" x2="${X(v)}" y1="${Y(m)}" y2="${Y(-m)}"/><line class="cg" x1="${X(-m)}" x2="${X(m)}" y1="${Y(v)}" y2="${Y(v)}"/>`);
-    if (v && (o.allLabels || v % 1 === 0)) g.push(`<text class="ct" x="${X(v)}" y="${Y(0) + 18}" text-anchor="middle">${zs(v)}</text><text class="ct" x="${X(0) - 8}" y="${Y(v) + 5}" text-anchor="end">${zs(v)}</text>`); }
-  const ax = `<line class="ca ${o.hx ? 'hx' : ''}" x1="${X(-m) - 10}" x2="${X(m) + 14}" y1="${Y(0)}" y2="${Y(0)}" marker-end="url(#cah)"/><line class="ca ${o.hy ? 'hy' : ''}" x1="${X(0)}" x2="${X(0)}" y1="${Y(-m) + 10}" y2="${Y(m) - 14}" marker-end="url(#cah)"/>
-    <text class="cl ${o.hx ? 'hx' : ''}" x="${X(m) + 10}" y="${Y(0) - 10}">x</text><text class="cl ${o.hy ? 'hy' : ''}" x="${X(0) + 10}" y="${Y(m) - 6}">y</text>
-    <text class="ct" x="${X(0) - 8}" y="${Y(0) + 18}" text-anchor="end">0</text>${o.origin ? `<circle class="co" cx="${X(0)}" cy="${Y(0)}" r="7"/><text class="cl co-t" x="${X(0) + 10}" y="${Y(0) - 10}">O (origin)</text>` : ''}`;
+  for (let v = x0; v <= x1; v++) { g.push(`<line class="cg" x1="${X(v)}" x2="${X(v)}" y1="${Y(y1)}" y2="${Y(y0)}"/>`); if (v && v % ls === 0) g.push(`<text class="ct" x="${X(v)}" y="${Y(0) + 18}" text-anchor="middle">${zs(v)}</text>`); }
+  for (let v = y0; v <= y1; v++) { g.push(`<line class="cg" x1="${X(x0)}" x2="${X(x1)}" y1="${Y(v)}" y2="${Y(v)}"/>`); if (v && v % ls === 0) g.push(`<text class="ct" x="${X(0) - 8}" y="${Y(v) + 5}" text-anchor="end">${zs(v)}</text>`); }
+  const ax = `<line class="ca ${o.hx ? 'hx' : ''}" x1="${X(x0) - (x0 < 0 ? 10 : 0)}" x2="${X(x1) + 14}" y1="${Y(0)}" y2="${Y(0)}" marker-end="url(#cah)"/><line class="ca ${o.hy ? 'hy' : ''}" x1="${X(0)}" x2="${X(0)}" y1="${Y(y0) + (y0 < 0 ? 10 : 0)}" y2="${Y(y1) - 14}" marker-end="url(#cah)"/>
+    <text class="cl ${o.hx ? 'hx' : ''}" x="${X(x1) + 10}" y="${Y(0) - 10}">x</text><text class="cl ${o.hy ? 'hy' : ''}" x="${X(0) + 10}" y="${Y(y1) - 6}">y</text>
+    <text class="ct" x="${X(0) - 5}" y="${Y(0) + 16}" text-anchor="end">0</text>${o.origin ? `<circle class="co" cx="${X(0)}" cy="${Y(0)}" r="7"/><text class="cl co-t" x="${X(0) + 10}" y="${Y(0) - 10}">O (origin)</text>` : ''}`;
   let walk = '';
   if (o.walk) { const { x, y, phase = 2 } = o.walk;
     if (phase >= 1 && x) walk += `<line class="cw wx" x1="${X(0)}" y1="${Y(0)}" x2="${X(x)}" y2="${Y(0)}" marker-end="url(#cwh)"/><text class="cwt wx" x="${(X(0) + X(x)) / 2}" y="${Y(0) + (y >= 0 ? 36 : -14)}" text-anchor="middle">${x > 0 ? x + ' right' : -x + ' left'}</text>`;
     if (phase >= 2 && y) walk += `<line class="cw wy" x1="${X(x)}" y1="${Y(0)}" x2="${X(x)}" y2="${Y(y)}" marker-end="url(#cwh2)"/><text class="cwt wy" x="${X(x) + (x >= 0 ? 10 : -10)}" y="${(Y(0) + Y(y)) / 2 + 5}" text-anchor="${x >= 0 ? 'start' : 'end'}">${y > 0 ? y + ' up' : -y + ' down'}</text>`; }
   const pts = (o.pts || []).map(p => `<circle class="cp ${p.cls || ''}" cx="${X(p.x)}" cy="${Y(p.y)}" r="${p.r || 8}"/>${p.label ? `<text class="cpl ${p.cls || ''}" x="${X(p.x) + 11}" y="${Y(p.y) - 11}">${p.label}</text>` : ''}`).join('');
   const shape = o.poly ? `<polygon class="cpoly" points="${o.poly.map(([x, y]) => `${X(x)},${Y(y)}`).join(' ')}"/>` : '';
-  const hits = o.click ? (() => { const h = []; for (let x = -m; x <= m; x++) for (let y = -m; y <= m; y++) h.push(`<circle class="chit" data-x="${x}" data-y="${y}" cx="${X(x)}" cy="${Y(y)}" r="${c / 2.4}"><title>(${zs(x)}, ${zs(y)})</title></circle>`); return h.join(''); })() : '';
-  return `<svg class="coord" viewBox="0 0 ${W} ${W}" role="img" aria-label="Coordinate system">
+  const hits = o.click ? (() => { const h = []; for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) h.push(`<circle class="chit" data-x="${x}" data-y="${y}" cx="${X(x)}" cy="${Y(y)}" r="${c / 2.4}"><title>(${zs(x)}, ${zs(y)})</title></circle>`); return h.join(''); })() : '';
+  return `<svg class="coord" viewBox="0 0 ${Wd} ${Ht}" role="img" aria-label="Coordinate system">
     <defs><marker id="cah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="cahf"/></marker>
     <marker id="cwh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="wxf"/></marker>
     <marker id="cwh2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="wyf"/></marker></defs>
@@ -3905,6 +3980,15 @@ function tryCoords() {
 
 // ---------- Unit 3 solutions (answers checked against the booklet solutions) ----------
 const zcalc = s => { const e = s.replace(/−/g, '-').replace(/×/g, '*').replace(/÷/g, '/'); return Function(`"use strict";return (${e})`)(); };
+// the Battleships grid: letters a–j along the bottom, 1–10 up the side
+const bshipHTML = (cells, cls) => { const L = 'abcdefghij'.split(''); let h = '';
+  for (let r = 10; r >= 1; r--) { h += `<span class="bl">${r}</span>`; L.forEach(l => h += `<span class="bc ${cells.includes(l + r) ? 'on ' + cls : ''}"></span>`); }
+  h += '<span></span>' + L.map(l => `<span class="bl">${l}</span>`).join('');
+  return `<div class="bship" role="img" aria-label="Battleships grid: ${cells.map(c => `(${c[0]}, ${c.slice(1)})`).join(', ')}">${h}</div>`; };
+// a chain of + and −, worked from left to right, one floor change per line
+const zRun = list => list.map((s, i) => { const t = s.split(' '); let v = zcalc(t[0]); const w = [];
+  for (let k = 1; k < t.length; k += 2) { const n = zcalc(`(${v}) ${t[k].replace('−', '-')} ${t[k + 1]}`); w.push(`${zs(v)} ${t[k]} ${t[k + 1]} = ${zs(n)}`); v = n; }
+  return { q: `${String.fromCharCode(97 + i)}) ${s}`, a: w.length > 1 ? w.join('<br>') : `= ${zs(v)}` }; });
 const zItems = (list, label = i => String.fromCharCode(97 + i) + ')') => list.map((s, i) => ({ q: `${label(i)} ${s}`, a: `= ${zs(zcalc(s))}` }));
 const zChainRows = [[-15, ['÷ (−3)', '+ 5', '× (−3)', '÷ 5', '− (−3)', '× 5']], [12, ['÷ (−3)', '+ 4', '× (−3)', '÷ 2', '− (−8)', '× 2']], [-6, ['÷ (−3)', '+ 5', '× (−3)', '÷ 3', '− (−3)', '× 4']], [4, ['÷ (−2)', '+ 8', '× (−3)', '÷ 6', '− (−1)', '× 5']]];
 const zChain = (start, ops) => { const v = [start]; ops.forEach(o => v.push(zcalc(`(${v[v.length - 1]}) ${o.replace('−', '-')}`))); return v; };
@@ -3912,16 +3996,17 @@ const magic3 = [
   { g: [[1, 6, -1], [0, 2, 4], [5, -2, 3]], giv: [0, 3, 4], s: 6 }, { g: [[-3, 4, 5], [10, 2, -6], [-1, 0, 7]], giv: [0, 2, 4], s: 6 },
   { g: [[-5, 6, -10], [-8, -3, 2], [4, -12, -1]], giv: [1, 4, 6], s: -9 }, { g: [[-10, 13, -18], [-13, -5, 3], [8, -23, 0]], giv: [4, 6, 8], s: -15 }];
 SOL.zintro = [
-  { ref: 'Page 1', title: 'Below zero', think: 'Start at 28 °C and go down 35 degrees.',
-    steps: [{ h: 'The thermometer', html: `<div class="figure" style="max-width:280px">${thermoSVG(-7, { from: 28 })}</div>` }],
-    items: [{ q: 'At that moment the temperature was', a: '28 °C' }, { q: 'If the temperature drops by 35 °C, it is', a: '−7 °C' }, { q: 'This is … than 0 °C', a: 'smaller (colder)' },
+  { ref: 'Page 1', title: 'Below zero', think: 'Start at 29 °C and go down 35 degrees: 29 − 35 = −6.',
+    steps: [{ h: 'The thermometer', html: solFig(`<div class="figure" style="width:280px;max-width:100%">${thermoSVG(-6, { from: 29 })}</div>`, ['Start at <b>29 °C</b>.', 'Go down 29 degrees to reach <b>0 °C</b>.', 'There are 35 − 29 = 6 degrees left, so go down 6 more.', 'The temperature is <b>−6 °C</b>, six degrees below zero.']) }],
+    items: [{ q: 'At that moment the temperature was', a: '29 °C' }, { q: 'If the temperature drops by 35 °C, it is', a: '−6 °C', w: '29 − 35 = −6' }, { q: 'This is … than 0 °C', a: 'smaller (colder)' },
       { q: 'Numbers smaller than 0 are called … numbers, sign …', a: 'negative, −' }, { q: 'Numbers greater than 0 are called … numbers, sign …', a: 'positive, +' },
-      { q: 'All the numbers we knew so far are …', a: 'greater than or equal to 0' }, { q: 'ℕ =', a: '{ 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; … }' }, { q: 'ℤ =', a: '{ … ; −4 ; −3 ; −2 ; −1 ; 0 ; 1 ; 2 ; 3 ; 4 ; … }' }] },
-  { ref: 'Task 1 · Ex 2', title: 'The number line from −8 to +8', steps: [{ h: 'Mark the integers (unit = 1 cm)', html: zline(-8, 8, { state: () => 'in' }) }],
+      { q: 'All the numbers we knew so far are …', a: 'greater than or equal to 0' }, { q: 'ℕ =', a: '{ 0&nbsp;; 1&nbsp;; 2&nbsp;; 3&nbsp;; 4&nbsp;; 5&nbsp;; 6&nbsp;; … }' }, { q: 'ℤ =', a: '{ …&nbsp;; −4&nbsp;; −3&nbsp;; −2&nbsp;; −1&nbsp;; 0&nbsp;; 1&nbsp;; 2&nbsp;; 3&nbsp;; 4&nbsp;; … }' }] },
+  { ref: 'Task 1 · Ex 2', title: 'The number line from −8 to +8', steps: [{ h: 'Mark the integers (unit = 1 cm)', html: zline(-8, 8, { state: () => 'in', min: 16 }) }],
     items: [{ q: '2 more than 5', a: '7' }, { q: '8 more than −3', a: '5' }, { q: '3 less than −7', a: '−10' }, { q: '3 less than 7', a: '4' }, { q: '2 more than −5', a: '−3' }, { q: '9 less than 6', a: '−3' }] },
-  { ref: 'Task 1 · Ex 4', title: 'Where do the arrows point?', think: 'Find the size of one small step between two labelled numbers first. On line 2 one small step is 2.',
-    items: [{ q: 'Line 1', a: 'A −65 · B −61 · C −52 · D −43 · E −32 · F −20 · G −15 · H −5' }, { q: 'Line 2', a: 'I −126 · J −100 · K −83 · L −59 · M −37 · N −27 · O −4' },
-      { q: 'Line 3', a: 'P −410 · Q −390 · R −300 · S −230 · T −210 · U −100 · V 0 · W 50 · X 90 · Y 110 · Z 160' }], wide: true },
+  { ref: 'Task 1 · Ex 4', title: 'Where do the arrows point?', think: 'First find the size of one small step. Line 1: one step is 1. Line 2: one step is 2, so some arrows point halfway between two marks (odd numbers). Line 3: one step is 10.',
+    items: [{ q: 'Line 1 (one step = 1)', a: 'A&nbsp;=&nbsp;−65 · B&nbsp;=&nbsp;−61 · C&nbsp;=&nbsp;−52 · D&nbsp;=&nbsp;−43 · E&nbsp;=&nbsp;−32 · F&nbsp;=&nbsp;−20 · G&nbsp;=&nbsp;−15 · H&nbsp;=&nbsp;−5' },
+      { q: 'Line 2 (one step = 2)', a: 'I&nbsp;=&nbsp;−126 · J&nbsp;=&nbsp;−100 · K&nbsp;=&nbsp;−83 · L&nbsp;=&nbsp;−59 · M&nbsp;=&nbsp;−37 · N&nbsp;=&nbsp;−27 · O&nbsp;=&nbsp;−4' },
+      { q: 'Line 3 (one step = 10)', a: 'P&nbsp;=&nbsp;−410 · Q&nbsp;=&nbsp;−390 · R&nbsp;=&nbsp;−300 · S&nbsp;=&nbsp;−230 · T&nbsp;=&nbsp;−210 · U&nbsp;=&nbsp;−100 · V&nbsp;=&nbsp;0 · W&nbsp;=&nbsp;50 · X&nbsp;=&nbsp;90 · Y&nbsp;=&nbsp;110 · Z&nbsp;=&nbsp;160' }], wide: true },
 ];
 SOL.absopp = [
   { ref: 'B · C', title: 'Absolute value and opposites', items: [{ q: 'The absolute value of an integer is …', a: 'its distance from 0' }, { q: '|+19| · |−26| · |44|', a: '19 · 26 · 44' },
@@ -3934,7 +4019,9 @@ SOL.zcompare = [
   { ref: 'Task 1 · Ex 3', title: 'Fill in < or >', think: 'The number further to the right is the greater one.',
     items: [['8', '>', '−2'], ['−9', '>', '−90'], ['−4', '<', '6'], ['−10', '<', '−2'], ['−7', '<', '7'], ['5', '<', '11'], ['3', '>', '−3'], ['0', '<', '7'], ['0', '>', '−2'], ['−26', '<', '−12']]
       .map(([a, s, b], i) => ({ q: `${String.fromCharCode(97 + i)})`, a: `${a} ${s === '<' ? '&lt;' : '&gt;'} ${b}` })) },
-  { ref: 'Task 1 · Ex 5', title: 'From smallest to largest', steps: [{ h: 'Place them on the number line', html: '<p>Start with the number furthest to the left: −107.</p>' }],
+  { ref: 'Task 1 · Ex 5', title: 'From smallest to largest', q: 'Order: −9, −15, 0, 6, −3, 9, −12, −21, −107, 19, 8, −13',
+    think: 'With negative numbers, the bigger the number without its sign, the <b>smaller</b> the number: −107 is the smallest.',
+    steps: [{ h: 'Two groups', html: '<div class="calc">negative: −107, −21, −15, −13, −12, −9, −3 (biggest without sign first)<br>then 0<br>positive: 6, 8, 9, 19</div>' }],
     answer: '−107 &lt; −21 &lt; −15 &lt; −13 &lt; −12 &lt; −9 &lt; −3 &lt; 0 &lt; 6 &lt; 8 &lt; 9 &lt; 19' },
 ];
 SOL.lift = [
@@ -3942,8 +4029,8 @@ SOL.lift = [
     items: [{ q: '−3 + 5', a: '= 2', w: 'floor −3, up 5 floors' }, { q: '6 − 11', a: '= −5', w: 'floor 6, down 11 floors' }, { q: '19 + 22', a: '= 41', w: 'floor 19, up 22 floors' },
       { q: '−7 + 2', a: '= −5', w: 'floor −7, up 2 floors' }, { q: '12 − 21', a: '= −9', w: 'floor 12, down 21 floors' }, { q: '−8 − 4', a: '= −12', w: 'floor −8, down 4 floors' }] },
   { ref: 'Task 2 · Ex 1', title: 'Calculate', items: zItems(['15 + 8', '23 + 45', '−25 + 19', '8 − 15', '56 − 33', '58 − 75', '−8 + 15', '−22 − 77', '−89 − 32', '−15 − 8', '−43 + 86', '137 + 86']) },
-  { ref: 'Task 2 · Ex 2', title: 'Longer calculations', think: 'Go from left to right, one floor change at a time.',
-    items: zItems(['−12 + 13 − 8 + 3', '35 + 82 − 14', '5 − 9 − 7 + 8', '−225 + 39 − 44', '12 − 23 + 15', '−2 + 6 − 8 + 12', '136 − 77 + 52', '−9 + 15 − 18', '−19 − 32 + 54 − 88', '−189 − 132 + 245']) },
+  { ref: 'Task 2 · Ex 2', title: 'Longer calculations', think: 'Go from left to right, one floor change at a time. Each line starts where the last one ended.',
+    items: zRun(['−12 + 13 − 8 + 3', '35 + 82 − 14', '5 − 9 − 7 + 8', '−225 + 39 − 44', '12 − 23 + 15', '−2 + 6 − 8 + 12', '136 − 77 + 52', '−9 + 15 − 18', '−19 − 32 + 54 − 88', '−189 − 132 + 245']) },
 ];
 SOL.signs = [
   { ref: 'Section II A', title: 'The rules of signs', steps: [{ h: 'Summary', html: `<div class="sggrid">${SIGN_CASES.map(c => signCard(c, true)).join('')}</div>` }],
@@ -3952,21 +4039,36 @@ SOL.signs = [
   { ref: 'Task 3 · Ex 2', title: 'First the signs, then the answer',
     items: [['5 + (−3) + (+6) − (−7)', '5 − 3 + 6 + 7'], ['(−9) + (−8) + 4 + 3', '−9 − 8 + 4 + 3'], ['6 + 6 + (−8) + (−4)', '6 + 6 − 8 − 4'], ['−9 − (−8) + 9 + 7', '−9 + 8 + 9 + 7'],
       ['−18 − (−36) + 23 + (−45)', '−18 + 36 + 23 − 45'], ['−13 − 18 + (−10) + (−4) − (−2) + (−12)', '−13 − 18 − 10 − 4 + 2 − 12'], ['−15 − (−30) + (−3) − 9 − (−6) + (−17)', '−15 + 30 − 3 − 9 + 6 − 17']]
-      .map(([q, w]) => ({ q, a: `= ${zs(zcalc(q))}`, w: `= ${w}` })), wide: true },
-  { ref: 'Task 3 · Ex 3', title: 'Magic squares', think: 'Find a row, column or diagonal with only one gap first.',
-    steps: [{ h: 'The completed squares', html: `<div class="magics">${magic3.map(m => magicHTML(m.g.map(r => r.map(zs)), m.g.flat().map((_, i) => m.giv.includes(i)), `sum = ${zs(m.s)}`)).join('')}</div>` }] },
-  { ref: 'Task 3 · Ex 4', title: 'Fill in the gap', items: [{ q: '5 + (−6) + … = 15', a: '(+16)' }, { q: '−4 + … + (−7) = −13', a: '(−2)' }, { q: '… + (−3) + 8 = −1', a: '(−6)' }, { q: '−2 + (−11) + … = 11', a: '(+24)' }, { q: '15 … + 9 = −24', a: '+ (−48)' }] },
+      .map(([q, w], i) => ({ q: `${String.fromCharCode(97 + i)}) ${q}`, a: `= ${w}<br>= ${zs(zcalc(q))}` })), wide: true },
+  { ref: 'Task 3 · Ex 3', title: 'Magic squares', think: 'Find a row, column or diagonal with only one gap first. The missing number is the sum minus the numbers you have.',
+    steps: [{ h: 'The completed squares', html: `<p class="snote">Shaded numbers were given. Every row, column and diagonal adds up to the sum.</p><div class="magics">${magic3.map(m => magicHTML(m.g.map(r => r.map(zs)), m.g.flat().map((_, i) => m.giv.includes(i)), `sum = ${zs(m.s)}`)).join('')}</div>` }] },
+  { ref: 'Task 3 · Ex 4', title: 'Fill in the gap', think: 'Work out what you already have, then ask: how far is it from the answer?',
+    items: [{ q: '5 + (−6) + … = 15', a: '(+16)', w: '5 − 6 = −1, and −1 + 16 = 15 ✓' }, { q: '−4 + … + (−7) = −13', a: '(−2)', w: '−4 − 7 = −11, and −11 − 2 = −13 ✓' }, { q: '… + (−3) + 8 = −1', a: '(−6)', w: '−3 + 8 = 5, and −6 + 5 = −1 ✓' },
+      { q: '−2 + (−11) + … = 11', a: '(+24)', w: '−2 − 11 = −13, and −13 + 24 = 11 ✓' }, { q: '15 … + 9 = −24', a: '+ (−48)', w: '15 + 9 = 24, and 24 − 48 = −24 ✓' }] },
+  { ref: 'Task 3 · Ex 5', title: 'Pyramids', think: 'Each box is the sum of the two boxes below it. To go down, subtract: box above − the neighbour.',
+    steps: [{ h: 'The completed pyramids', html: `<p class="snote">Shaded boxes were given.</p><div class="pyrpair">${[
+      [[[-5], [6, -11], [8, -2, -9], [-7, 15, -17, 8]], ['3,0', '3,1', '3,2', '3,3'], ['Second row from the bottom: −7 + 15 = <b>8</b> · 15 + (−17) = <b>−2</b> · −17 + 8 = <b>−9</b>', 'Next row: 8 + (−2) = <b>6</b> · −2 + (−9) = <b>−11</b>', 'Top: 6 + (−11) = <b>−5</b>']],
+      [[[11], [-7, 18], [-12, 5, 13], [-20, 8, -3, 16]], ['0,0', '1,0', '2,1', '3,2'], ['Next to −7: 11 − (−7) = 11 + 7 = <b>18</b>', 'Under −7 and 18: −7 − 5 = <b>−12</b> · 18 − 5 = <b>13</b>', 'Bottom row: 5 − (−3) = <b>8</b> · −12 − 8 = <b>−20</b> · 13 − (−3) = <b>16</b>']]]
+      .map(([rows, g, L], k) => `<div class="pyrcol"><b>Pyramid ${k + 1}</b>${pyrHTML(rows.map(r => r.map(zs)), new Set(g))}<ol class="howto">${L.map(l => `<li>${l}</li>`).join('')}</ol></div>`).join('')}</div>` }] },
   { ref: 'Task 3 · Ex 6', title: 'Right or wrong?', think: 'Work each one out. To correct a wrong one, one stroke can turn − into +.',
-    items: [{ q: '50 − (−60) = −10', a: '✗ → 50 + (−60) = −10' }, { q: '50 + (−60) = −10', a: '✓' }, { q: '−50 + (−40) = 10', a: '✗ → +50 + (−40) = 10' }, { q: '−50 + (+40) = 10', a: '✗ → −50 + (+40) = −10' },
-      { q: '−20 − (+40) = −60', a: '✓' }, { q: '20 + (+40) = 60', a: '✓' }, { q: '−20 − (+20) = 0', a: '✗ → −20 + (+20) = 0' }, { q: '−20 − (−20) = 0', a: '✓' }] },
-  { ref: 'Task 3 · Ex 8', title: 'Greater minus smaller', items: [{ q: 'a) (+12) ; (−8)', a: '(+12) − (−8) = 20' }, { q: 'b) (−7) ; (−19)', a: '(−7) − (−19) = 12' }, { q: 'c) (−42) ; (−24)', a: '(−24) − (−42) = 18' }] },
+    items: [{ q: '50 − (−60) = −10', a: '✗ → 50 + (−60) = −10', w: '50 − (−60) = 50 + 60 = 110, not −10' }, { q: '50 + (−60) = −10', a: '✓', w: '50 − 60 = −10' },
+      { q: '−50 + (−40) = 10', a: '✗ → +50 + (−40) = 10', w: '−50 − 40 = −90, not 10' }, { q: '−50 + (+40) = 10', a: '✗ → −50 + (+40) = −10', w: '−50 + 40 = −10, not 10' },
+      { q: '−20 − (+40) = −60', a: '✓', w: '−20 − 40 = −60' }, { q: '20 + (+40) = 60', a: '✓', w: '20 + 40 = 60' }, { q: '−20 − (+20) = 0', a: '✗ → −20 + (+20) = 0', w: '−20 − 20 = −40, not 0' }, { q: '−20 − (−20) = 0', a: '✓', w: '−20 + 20 = 0' }] },
+  { ref: 'Task 3 · Ex 7', title: 'Magic squares (4 × 4)', think: 'Find a row, column or diagonal with only one gap first. The missing number is the sum minus the numbers you have.',
+    steps: [{ h: 'The completed squares', html: `<p class="snote">Shaded numbers were given. Every row, column and diagonal adds up to the sum.</p><div class="magics">${[
+      { g: [[-4, 3, -4, 10], [2, 4, 5, -6], [7, -10, 6, 2], [0, 8, -2, -1]], giv: [0, 2, 7, 9, 10, 12, 13, 15], s: 5 },
+      { g: [[-23, 5, 26, -16], [36, -26, -8, -10], [-21, 16, 10, -13], [0, -3, -36, 31]], giv: [1, 3, 4, 6, 10, 11, 12, 15], s: -8 }]
+      .map(m => magicHTML(m.g.map(r => r.map(zs)), m.g.flat().map((_, i) => m.giv.includes(i)), `sum = ${zs(m.s)}`, undefined, 4)).join('')}</div>` }] },
+  { ref: 'Task 3 · Ex 8', title: 'Greater minus smaller', think: 'The greater number is the one further to the right. Write it first.',
+    items: [{ q: 'a) (+12) ; (−8)', a: '(+12) − (−8)<br>= 12 + 8 = 20' }, { q: 'b) (−7) ; (−19)', a: '(−7) − (−19)<br>= −7 + 19 = 12' }, { q: 'c) (−42) ; (−24)', a: '(−24) − (−42)<br>= −24 + 42 = 18' }] },
 ];
 SOL.zmul = [
   { ref: 'Section III', title: 'The rules for ×', steps: [{ h: 'Summary', html: `<div class="sggrid">${MUL_CASES.map(c => signCard(c, true)).join('')}</div>` }], items: MUL_CASES.map(c => ({ q: c.k, a: c.ex })) },
   { ref: 'Task 4 · Ex 1', title: 'Calculate', items: zItems(['5 × 8', '3 × (−7)', '(+8) × (−5)', '−12 × 6', '(−5) × (−8)', '−10 × (−9)', '(−8) × (+5)', '(+15) × 5']) },
   { ref: 'Task 4 · Ex 2', title: 'Count the negative factors', think: 'Even number of negative factors → +. Odd → −.',
     items: ['2 × 3', '(−2) × 3', '(−2) × (−3)', '(−2) × (−3) × (−4)', '(−2) × (−3) × (−4) × (−2)', '(−2) × (+3) × (−4) × (−2)', '(−2) × (−2) × (−2) × (−2) × (−2) × (−2)', '(−4) × (−5) × (−1) × 3', '5 × (−8) × 3 × (−2)', '(−1) × 4 × 6 × 10', '(−1) × (−2) × (−3) × (−4)', '5 × (−6) × 3 × 2 × (−5)', '(−1) × (−1) × (−5) × 8 × (−25)']
-      .map(q => { const k = (q.match(/−/g) || []).length; return { q, a: `= ${zs(zcalc(q))}`, w: `${k} negative → ${k % 2 ? 'odd → −' : 'even → +'}` }; }) },
+      .map((q, i) => { const k = (q.match(/−/g) || []).length, size = Math.abs(zcalc(q));
+        return { q: `${String.fromCharCode(97 + i)}) ${q}`, a: `${k} negative factor${k === 1 ? '' : 's'} → ${k % 2 ? 'odd → −' : 'even → +'}<br>= ${zs(zcalc(q))}`, w: `without the signs: ${q.replace(/[()+−]/g, '').replace(/\s+/g, ' ').trim()} = ${size}` }; }) },
   { ref: 'Task 4 · Ex 3', title: 'The solution word', answer: 'E X C E L L E NT → EXCELLENT',
     items: [['(+2) × (+4)', 'E'], ['(−12) × (−3)', 'X'], ['(+3) × (+18)', 'C'], ['(−1) × (+4)', 'E'], ['(−7) × (−6)', 'L'], ['(−9) × (+4)', 'L'], ['(−2) × (−4)', 'E'], ['(+12) × (−4)', 'NT']]
       .map(([q, l], i) => ({ q: `${String.fromCharCode(97 + i)}) ${q}`, a: `= ${zsg(zcalc(q))} → ${l}` })) },
@@ -3977,26 +4079,37 @@ SOL.zdiv = [
     items: [[-20, -4], [-120, 10], [-325, -25], [68, 34], [-240, 15], [-75, -15], [-17, -1], [0, -5], [-204, 204], [102, -6]].map(([a, d], i) => ({ q: `${String.fromCharCode(97 + i)}) <span class="frac"><span>${zs(a)}</span><span>${zs(d)}</span></span>`, a: `= ${zs(a / d)}` })) },
 ];
 SOL.coords = [
-  { ref: 'Section V', title: 'Capital cities on the map', think: 'Write the letter first, then the number.',
+  { ref: 'Section V · Map', title: 'Capital cities on the map', think: 'Write the letter first, then the number.',
     items: [{ q: 'London', a: '(E, 7)' }, { q: 'Berlin', a: '(I, 8)' }, { q: 'Rome', a: '(I, 2)' }, { q: 'Skopje', a: '(L, 3)' }, { q: 'Minsk', a: '(M, 9)' },
       { q: '(E, 6)', a: 'Paris' }, { q: '(C, 2)', a: 'Madrid' }, { q: '(K, 8)', a: 'Warsaw' }, { q: '(L, 10)', a: 'Riga' }, { q: '(M, 1)', a: 'Athens' }] },
-  { ref: 'Section V', title: 'Abscissa and ordinate of A, and B, C, D', steps: [{ h: 'The points', html: `<div class="figure coordfig">${coordSVG({ walk: { x: 4, y: 3 }, pts: [{ x: 4, y: 3, label: 'A(4, 3)', cls: 'pp' }, { x: -2, y: 2, label: 'B' }, { x: 3, y: -2, label: 'C' }, { x: -4, y: -4, label: 'D' }] })}</div>` }],
+  { ref: 'Section V · A(4, 3)', title: 'Abscissa and ordinate of A, and B, C, D', steps: [{ h: 'The points', html: `<div class="figure coordfig">${coordSVG({ walk: { x: 4, y: 3 }, pts: [{ x: 4, y: 3, label: 'A(4, 3)', cls: 'pp' }, { x: -2, y: 2, label: 'B(−2, 2)' }, { x: 3, y: -2, label: 'C(3, −2)' }, { x: -4, y: -4, label: 'D(−4, −4)' }] })}</div>` }],
     items: [{ q: '4 is the … of A', a: 'abscissa' }, { q: '3 is the … of A', a: 'ordinate' }, { q: 'written', a: '(4, 3)' }, { q: '(4, 3) is called', a: 'the coordinates of point A' }] },
-  { ref: 'Task 6 · Ex 3', title: 'The rectangle ABCD', steps: [{ h: 'Draw it', html: `<div class="figure coordfig">${coordSVG({ m: 11, cell: 22, poly: [[2, 5], [10, 5], [10, 3], [2, 3]], pts: [{ x: 2, y: 5, label: 'A', r: 6 }, { x: 10, y: 5, label: 'B', r: 6 }, { x: 10, y: 3, label: 'C', r: 6 }, { x: 2, y: 3, label: 'D', r: 6 }] })}</div>` }],
-    items: [{ q: 'B', a: 'B(10, 5)' }, { q: 'D', a: 'D(2, 3)' }, { q: 'midpoints of the sides', a: '(6, 5) · (10, 4) · (6, 3) · (2, 4)' }],
-    think: 'B has the abscissa 10 and lies on the same horizontal line as A.' },
-  { ref: 'Task 6', title: 'Battleships and Ex 2', q: 'The answers for Battleships and the points A–H in Ex 2 are drawn in the printed solutions booklet.' },
+  { ref: 'Task 6 · Ex 1', title: 'Battleships', think: 'Letter first (along the bottom), then the number (up the side).',
+    steps: [{ h: '1. Find the ships', html: `<div class="vis" style="justify-content:center">${bshipHTML(['f9', 'a8', 'c6', 'h6', 'd3', 'j1'], '')}</div><div class="calc">(f, 9) · (a, 8) · (c, 6) · (h, 6) · (d, 3) · (j, 1)</div>` },
+      { h: '2. Colour in the ships', html: `<div class="vis" style="justify-content:center">${bshipHTML(['b7', 'e4', 'i7', 'f10', 'a5', 'd1'], 'r')}</div>` }] },
+  { ref: 'Task 6 · Ex 2', title: 'Read and plot points', think: 'Go along the x-axis first (right +, left −), then up (+) or down (−).',
+    steps: [{ h: 'The coordinate system', html: `<p class="snote">Black: the points A–H to read. Red: the points X, Y, Z, W, T, U to plot.</p><div class="figure coordfig" style="max-width:560px">${coordSVG({ m: 8, cell: 28,
+      pts: [...[['A', 1, 2], ['B', 7, 1], ['C', -6, 4], ['D', -8, -4], ['E', 3, -6], ['F', 7, -3], ['G', 2, 0], ['H', 0, 5]].map(([l, x, y]) => ({ x, y, label: l, r: 6 })),
+        ...[['X', 2, 5], ['Y', -3, 2], ['Z', 4, -3], ['W', -2, -1], ['T', 4, 0], ['U', 0, -3]].map(([l, x, y]) => ({ x, y, label: l, r: 6, cls: 'pp' }))] })}</div>` }],
+    items: [{ q: 'a) the coordinates', a: 'A(1, 2) · B(7, 1) · C(−6, 4) · D(−8, −4)<br>E(3, −6) · F(7, −3) · G(2, 0) · H(0, 5)' },
+      { q: 'b) plotted in red', a: 'X(2, 5) · Y(−3, 2) · Z(4, −3)<br>W(−2, −1) · T(4, 0) · U(0, −3)' }], wide: true },
+  { ref: 'Task 6 · Ex 3', title: 'The rectangle ABCD', think: 'B has the abscissa 10 and lies on the same horizontal line as A. D lies below A and level with C.',
+    steps: [{ h: 'Draw it', html: `<div class="figure coordfig" style="max-width:480px">${coordSVG({ xr: [0, 11], yr: [0, 6], cell: 36, poly: [[2, 5], [10, 5], [10, 3], [2, 3]],
+      pts: [{ x: 2, y: 5, label: 'A', r: 6 }, { x: 10, y: 5, label: 'B', r: 6 }, { x: 10, y: 3, label: 'C', r: 6 }, { x: 2, y: 3, label: 'D', r: 6 }, ...[[6, 5], [10, 4], [6, 3], [2, 4]].map(([x, y]) => ({ x, y, r: 5, cls: 'pq' }))] })}</div>` }],
+    items: [{ q: 'c) B and D', a: 'B(10, 5) · D(2, 3)' }, { q: 'd) midpoints of the sides', a: 'AB: (6, 5) · BC: (10, 4)<br>CD: (6, 3) · DA: (2, 4)', w: 'the midpoint is halfway: (2 + 10) ÷ 2 = 6, (5 + 3) ÷ 2 = 4' }] },
 ];
 SOL.checkout3 = [
-  { ref: 'Ex 1', title: 'Complete', items: [{ q: 'ℤ =', a: '{ … ; −5 ; −4 ; −3 ; −2 ; −1 ; 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; … }' }, { q: '|−100| · |+23|', a: '100 · 23' }, { q: 'opposite of 259 · of −382', a: '−259 · 382' }] },
+  { ref: 'Ex 1', title: 'Complete', items: [{ q: 'ℤ =', a: '{ …&nbsp;; −5&nbsp;; −4&nbsp;; −3&nbsp;; −2&nbsp;; −1&nbsp;; 0&nbsp;; 1&nbsp;; 2&nbsp;; 3&nbsp;; 4&nbsp;; 5&nbsp;; … }' }, { q: 'Absolute values', a: '|−100| = 100<br>|+23| = 23' }, { q: 'Opposites', a: 'the opposite of 259 is −259<br>the opposite of −382 is 382' }] },
   { ref: 'Ex 2', title: '<, > or =', items: [{ q: '−25 … −26', a: '−25 &gt; −26' }, { q: '|−3| … |−5|', a: '|−3| &lt; |−5|', w: '3 &lt; 5' }, { q: '−7 … |9|', a: '−7 &lt; |9|', w: '|9| = 9' }, { q: '|−36| … 30', a: '|−36| &gt; 30', w: '36 &gt; 30' }] },
-  { ref: 'Ex 3', title: 'Calculate', items: [...zItems(['13 − 18', '−12 + 13 − 8 + 3', '−39 + (−28)', '−12 − (−36) + 23 + (−45)', '−11 × (−12)', '(−2) × (+3) × (−2) × (−4) × (−2)', '13 × (−13)']),
+  { ref: 'Ex 3', title: 'Calculate', items: [...zItems(['13 − 18']), ...zRun(['−12 + 13 − 8 + 3']).map(it => ({ ...it, q: it.q.replace('a)', 'b)') })),
+    ...zItems(['−39 + (−28)'], () => 'c)'), { q: 'd) −12 − (−36) + 23 + (−45)', a: '= −12 + 36 + 23 − 45<br>= 2' }, ...zItems(['−11 × (−12)'], () => 'e)'),
+    { q: 'f) (−2) × (+3) × (−2) × (−4) × (−2)', a: '4 negative factors → even → +<br>= 2 × 3 × 2 × 4 × 2 = 96' }, ...zItems(['13 × (−13)'], () => 'g)'),
     { q: 'h) <span class="frac"><span>76</span><span>−4</span></span>', a: '= −19' }, { q: 'i) (−35) ÷ 7', a: '= −5' }] },
   { ref: 'Ex 4', title: 'True or false?', items: [{ q: '1) two negatives: result greater than both', a: 'false', w: '(−80) + (−60) = −140' }, { q: '2) two negatives: result smaller than both', a: 'true', w: '(−60) + (−90) = −150' },
     { q: '3) subtracting a negative makes it greater', a: 'true', w: '90 − (−60) = 150' }, { q: '4) adding a negative makes it greater', a: 'false', w: '50 + (−70) = −20' }] },
-  { ref: 'Ex 5', title: 'Calculation chains', think: 'Rows 3 and 4 use ÷ 3 and ÷ 6 in the English booklet so that every answer is an integer.',
-    steps: [{ h: 'All four chains', html: zChainRows.map(([s, ops]) => chainHTML(zChain(s, ops).map(zs), ops, [0])).join('') }] },
-  { ref: 'Ex 6', title: 'The square ABCD', steps: [{ h: 'Plot and draw', html: `<div class="figure coordfig" style="max-width:360px">${coordSVG({ m: 5, cell: 30, poly: [[1, 4], [1, 1], [4, 1], [4, 4]], pts: [{ x: 1, y: 4, label: 'A' }, { x: 1, y: 1, label: 'B' }, { x: 4, y: 1, label: 'C' }, { x: 4, y: 4, label: 'D(4, 4)', cls: 'pp' }] })}</div>` }], answer: 'D(4, 4)' },
+  { ref: 'Ex 5', title: 'Calculation chains', think: 'Work from left to right. Each arrow uses the number in the box before it.',
+    steps: [{ h: 'All four chains', html: `<div class="chains">${zChainRows.map(([s, ops], r) => `<div class="chainbox"><b>Chain ${r + 1}</b>${chainHTML(zChain(s, ops).map(zs), ops, [0])}</div>`).join('')}</div>` }] },
+  { ref: 'Ex 6', title: 'The square ABCD', steps: [{ h: 'Plot and draw', html: `<div class="figure coordfig" style="max-width:360px">${coordSVG({ xr: [0, 5], yr: [0, 5], cell: 44, poly: [[1, 4], [1, 1], [4, 1], [4, 4]], pts: [{ x: 1, y: 4, label: 'A' }, { x: 1, y: 1, label: 'B' }, { x: 4, y: 1, label: 'C' }, { x: 4, y: 4, label: 'D(4, 4)', cls: 'pp' }] })}</div>` }], answer: 'D(4, 4)' },
 ];
 
 const SECTIONS3 = [
